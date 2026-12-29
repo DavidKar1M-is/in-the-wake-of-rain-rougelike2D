@@ -1,0 +1,26 @@
+name: Publish verified Windows playtest 0.1.0ab
+on:
+  push:
+    branches: [package-0.1.0ab]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Reassemble the tested ZIP, verify it and publish a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file="In-the-Wake-of-Rain-0.1.0ab-Windows-x64.zip"
+          for blob in ad70cb3f21238daeaf531c62d9ebefe9abcad178 42322bc603e85252f59a84d4992e4aa3a7e4579e 3d574dbe9f1aa73b992c02b91e0be76c8e8e1011 3f6da4a765700da15393ad88fe22c181ee8fed72 32f371899e7e115403565f7a4335fadcdbe870d3 d285dfe71f1d3af35f90bf88b58635df25b372ae addab76c1270fce9891bf1e3313c5c3f09ead40d 2dc2df583ec1ef1cb72c05a087de33c8377a7e98 330dd9eee7b00c81d3fd307b3bdbe8bf4caf29c1 d4fc843705e935c591e5c5633c00b2a1efd63f88; do
+            gh api "repos/$GITHUB_REPOSITORY/git/blobs/$blob" --jq .content | base64 --decode >> "$file"
+          done
+          echo "dda11b2f51bda9ddc45bc551b0b9dd6f4d8f5bf8b1427b6fae777b649191d952  $file" | sha256sum --check
+          unzip -t "$file"
+          gh release create v0.1.0ab "$file" \
+            --repo "$GITHUB_REPOSITORY" --target f42dd9ed6e236eef1712543a3afdb082fb992fd6 --prerelease \
+            --title "In the Wake of Rain 0.1.0ab · Windows playtest" \
+            --notes 'For testing on Windows x64. Extract the game ZIP and run `InTheWakeOfRain.exe`. No Godot editor or Steam installation is required. The source archives are for developers.'
