@@ -7,7 +7,7 @@ void fragment() {
 	float ripple = sin(row * 81.1 + TIME * 2.0) + sin(row * 17.3 - TIME);
 	float wave = sin(SCREEN_UV.x * 83.0 + ripple * 3.0 + TIME);
 	vec2 sample_uv = SCREEN_UV;
-	sample_uv.y -= y * 262.0 * SCREEN_PIXEL_SIZE.y;
+	sample_uv.y -= y * 262.0 / 720.0;
 	sample_uv.x += (ripple + wave) * (0.002 + y * 0.01);
 	vec3 reflection = texture(scene, sample_uv).rgb;
 	vec3 water = mix(vec3(0.01,0.16,0.21),vec3(0.013,0.058,0.12),y);

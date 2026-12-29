@@ -30,12 +30,16 @@ func face(direction: float) -> void:
 func strike(group: StringName, reach: float, top: float, height: float) -> void:
 	hitbox = Rect2(global_position + Vector2(0 if facing > 0 else -reach, -top), Vector2(reach, height))
 	for target in get_tree().get_nodes_in_group(group):
-		if struck.has(target) or (target.global_position.x - global_position.x) * facing < 0:
+		if target.hp <= 0 or struck.has(target) or (target.global_position.x - global_position.x) * facing < 0:
 			continue
 		var body: CollisionShape2D = target.get_node("Body")
 		var bounds: Rect2 = body.shape.get_rect()
 		bounds.position += body.global_position
 		if hitbox.intersects(bounds):
+			var source := global_position - Vector2(0,top-height/2)
+			var query := PhysicsRayQueryParameters2D.create(source, bounds.get_center(), 1)
+			if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
+				continue
 			struck[target] = true
 			target.take_hit(facing)
 
@@ -44,7 +48,7 @@ func take_hit(direction: int) -> void:
 		return
 	hp -= 1
 	stun = 0.2
-	immunity = 0.85 if is_in_group("hero") else 0.24
+	immunity = 0.34 if is_in_group("hero") else 0.24
 	velocity = Vector2(direction * 275, -205)
 	hitbox = Rect2()
 	sprite.material.set_shader_parameter("flash", 1.0)

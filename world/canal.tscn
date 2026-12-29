@@ -6,9 +6,14 @@
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="4"]
 [ext_resource type="Script" uid="uid://bmpwgplkrvp06" path="res://world/rain.gd" id="5"]
 [ext_resource type="Shader" uid="uid://cdibs6h2kfjs" path="res://world/water.gdshader" id="6"]
-
 [ext_resource type="PackedScene" path="res://combat/guard.tscn" id="7"]
-[ext_resource type="Script" path="res://combat/health.gd" id="8"]
+[ext_resource type="Script" uid="uid://djvdme4am1v7m" path="res://combat/health.gd" id="8"]
+
+[ext_resource type="Texture2D" path="res://art/01_waterfall.png" id="9"]
+[ext_resource type="Texture2D" path="res://art/02_orangery.png" id="10"]
+[ext_resource type="Texture2D" path="res://art/04_bridge.png" id="11"]
+[ext_resource type="Texture2D" path="res://art/05_gate.png" id="12"]
+[ext_resource type="Script" path="res://world/ladder.gd" id="13"]
 
 [sub_resource type="ShaderMaterial" id="water"]
 shader = ExtResource("6")
@@ -20,16 +25,16 @@ script = ExtResource("1")
 layer = -1
 
 [node name="Panorama" type="Sprite2D" parent="Sky" unique_id=482872927]
-texture = ExtResource("2")
+position = Vector2(0, -155)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("9")
 centered = false
-scale = Vector2(1.21,1.21)
-position = Vector2(0,-130)
 
 [node name="Terraces" parent="." unique_id=1058178593 instance=ExtResource("3")]
-tile_map_data = PackedByteArray("AAAAAAYAAAAAAAAAAAAAAAcAAAABAAAAAAABAAYAAAAAAAAAAAABAAcAAAABAAAAAAACAAYAAAAAAAAAAAACAAcAAAABAAAAAAADAAYAAAAAAAAAAAADAAcAAAABAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAABAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAABAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAABAAAAAAAIAAcAAAABAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAABAAAAAAAJAAcAAAABAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAABAAAAAAAKAAcAAAABAAAAAAANAAQAAAAAAAAAAAANAAUAAAABAAAAAAANAAYAAAABAAAAAAANAAcAAAABAAAAAAAOAAQAAAAAAAAAAAAOAAUAAAABAAAAAAAOAAYAAAABAAAAAAAOAAcAAAABAAAAAAARAAUAAAAAAAAAAAARAAYAAAABAAAAAAARAAcAAAABAAAAAAASAAUAAAAAAAAAAAASAAYAAAABAAAAAAASAAcAAAABAAAAAAATAAUAAAAAAAAAAAATAAYAAAABAAAAAAATAAcAAAABAAAAAAAWAAYAAAAAAAAAAAAWAAcAAAABAAAAAAAXAAYAAAAAAAAAAAAXAAcAAAABAAAAAAAaAAUAAAAAAAAAAAAaAAYAAAABAAAAAAAaAAcAAAABAAAAAAAbAAUAAAAAAAAAAAAbAAYAAAABAAAAAAAbAAcAAAABAAAAAAAeAAQAAAAAAAAAAAAeAAUAAAABAAAAAAAeAAYAAAABAAAAAAAeAAcAAAABAAAAAAAfAAQAAAAAAAAAAAAfAAUAAAABAAAAAAAfAAYAAAABAAAAAAAfAAcAAAABAAAAAAAiAAUAAAAAAAAAAAAiAAYAAAABAAAAAAAiAAcAAAABAAAAAAAjAAUAAAAAAAAAAAAjAAYAAAABAAAAAAAjAAcAAAABAAAAAAAkAAUAAAAAAAAAAAAkAAYAAAABAAAAAAAkAAcAAAABAAAAAAAlAAUAAAAAAAAAAAAlAAYAAAABAAAAAAAlAAcAAAABAAAAAAAmAAUAAAAAAAAAAAAmAAYAAAABAAAAAAAmAAcAAAABAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAABAAAAAAAHAAcAAAABAAAAAAA=")
+
 
 [node name="Player" parent="." unique_id=188431315 instance=ExtResource("4")]
-position = Vector2(328, 576)
+position = Vector2(142, 576)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2098612667]
 position = Vector2(640, 360)
@@ -38,28 +43,112 @@ position_smoothing_speed = 6.0
 
 [node name="Weather" type="CanvasLayer" parent="." unique_id=1913912903]
 
-[node name="Water" type="ColorRect" parent="." unique_id=860021476]
-z_index = 3
-offset_left = -20.0
-material = SubResource("water")
-offset_top = 619.0
-offset_right = 4000.0
-offset_bottom = 750.0
-mouse_filter = 2
-
 [node name="Rain" type="Node2D" parent="Weather" unique_id=1725036578]
 script = ExtResource("5")
 
-[node name="Guard" parent="." instance=ExtResource("7")]
-position = Vector2(552,576)
-
-[node name="MillGuard" parent="." instance=ExtResource("7")]
-position = Vector2(3504,480)
-patrol_radius = 145.0
-detection = 220.0
-
-[node name="Health" type="Control" parent="Weather"]
+[node name="Health" type="Control" parent="Weather" unique_id=1376695356]
+layout_mode = 3
+anchors_preset = 0
 offset_left = 56.0
 offset_top = 46.0
 mouse_filter = 2
 script = ExtResource("8")
+
+[node name="Water" type="ColorRect" parent="." unique_id=860021476]
+z_index = 3
+material = SubResource("water")
+offset_left = -20.0
+offset_top = 619.0
+offset_right = 15700.0
+offset_bottom = 750.0
+mouse_filter = 2
+
+[node name="Guard" parent="." unique_id=1233638424 instance=ExtResource("7")]
+position = Vector2(480, 576)
+
+[node name="MillGuard" parent="." unique_id=1684924771 instance=ExtResource("7")]
+position = Vector2(8210, 384)
+patrol_radius = 145.0
+detection = 220.0
+
+[node name="Orangery" type="Sprite2D" parent="Sky/Panorama"]
+position = Vector2(2172,0)
+texture = ExtResource("10")
+centered = false
+
+[node name="Mill" type="Sprite2D" parent="Sky/Panorama"]
+position = Vector2(4344,0)
+texture = ExtResource("2")
+centered = false
+
+[node name="Bridge" type="Sprite2D" parent="Sky/Panorama"]
+position = Vector2(6516,0)
+texture = ExtResource("11")
+centered = false
+
+[node name="Gate" type="Sprite2D" parent="Sky/Panorama"]
+position = Vector2(8688,0)
+texture = ExtResource("12")
+centered = false
+
+[node name="Sentinel0" parent="." instance=ExtResource("7")]
+position = Vector2(1344,480)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel1" parent="." instance=ExtResource("7")]
+position = Vector2(2400,576)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel2" parent="." instance=ExtResource("7")]
+position = Vector2(3552,576)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel3" parent="." instance=ExtResource("7")]
+position = Vector2(4800,288)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel4" parent="." instance=ExtResource("7")]
+position = Vector2(6144,576)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel5" parent="." instance=ExtResource("7")]
+position = Vector2(9216,576)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel6" parent="." instance=ExtResource("7")]
+position = Vector2(10560,480)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel7" parent="." instance=ExtResource("7")]
+position = Vector2(11328,288)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel8" parent="." instance=ExtResource("7")]
+position = Vector2(13248,576)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Sentinel9" parent="." instance=ExtResource("7")]
+position = Vector2(15168,480)
+patrol_radius = 116.0
+detection = 340.0
+
+[node name="Ladder0" type="Node2D" parent="." groups=["ladders"]]
+position = Vector2(4000,384)
+script = ExtResource("13")
+
+[node name="Ladder1" type="Node2D" parent="." groups=["ladders"]]
+position = Vector2(10816,288)
+script = ExtResource("13")
+
+[node name="Ladder2" type="Node2D" parent="." groups=["ladders"]]
+position = Vector2(13696,384)
+script = ExtResource("13")

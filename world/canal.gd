@@ -29,19 +29,41 @@ func _physics_process(delta: float) -> void:
 		return
 	if player.hp == 0:
 		return
-	if player.position.y > 728:
-		var remaining: int = player.hp
-		player.respawn(checkpoint)
-		player.hp = remaining
-		player.immunity = 1.0
-		camera.position = _target()
-		camera.reset_smoothing()
+	if player.action == &"drown":
+		if player.elapsed >= 0.83:
+			player.respawn(checkpoint)
+			player.immunity = 0.8
+			camera.position = _target()
+			camera.reset_smoothing()
+		return
+	if player.position.y >= $Water.position.y:
+		player.submerge($Water.position.y)
+		_splash()
 	elif player.is_on_floor():
-		# Return to the center of a solid tile, away from its edges.
 		var cell: Vector2i = $Terraces.local_to_map(player.position + Vector2.DOWN * 4)
 		if $Terraces.get_cell_source_id(cell) != -1:
-			checkpoint = $Terraces.map_to_local(cell) - Vector2(0, 48)
+			checkpoint = $Terraces.map_to_local(cell) - Vector2(0,48)
 	camera.position = _target()
+
+func _splash() -> void:
+	var spray := CPUParticles2D.new()
+	spray.position = Vector2(player.position.x,$Water.position.y)
+	spray.amount = 42
+	spray.one_shot = true
+	spray.explosiveness = 0.95
+	spray.direction = Vector2.UP
+	spray.spread = 64
+	spray.initial_velocity_min = 75
+	spray.initial_velocity_max = 365
+	spray.gravity = Vector2(0,850)
+	spray.lifetime = 0.85
+	spray.color = Color("bbffff")
+	spray.scale_amount_min = 1
+	spray.scale_amount_max = 5
+	spray.z_index = 4
+	add_child(spray)
+	spray.finished.connect(spray.queue_free)
+	spray.emitting = true
 
 func _target() -> Vector2:
 	return Vector2(clampf(player.position.x, 640, width - 640),
@@ -50,9 +72,9 @@ func _target() -> Vector2:
 func _process(delta: float) -> void:
 	shake = maxf(0,shake - delta * 36)
 	camera.offset = Vector2.from_angle(randf() * TAU) * shake
-	panorama.position.y = 360 - camera.get_screen_center_position().y - 130
+	panorama.position.y = 360 - camera.get_screen_center_position().y - 155
 	var progress := (camera.get_screen_center_position().x - 640) / (width - 1280)
-	panorama.position.x = -(panorama.texture.get_width() * panorama.scale.x - 1280) * clampf(progress, 0, 1)
+	panorama.position.x = -(panorama.texture.get_width() * 5 * panorama.scale.x - 1280) * clampf(progress, 0, 1)
 
 
 func _set_frozen(active: bool) -> void:

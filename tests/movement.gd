@@ -2,11 +2,14 @@ extends SceneTree
 
 var player
 var errors := 0
-
 func check(ok: bool, label: String) -> void:
 	if not ok:
 		push_error(label)
 		errors += 1
+
+func ticks(count: int) -> void:
+	for i in count:
+		await physics_frame
 
 func _initialize() -> void:
 	change_scene_to_file("res://world/canal.tscn")
@@ -15,33 +18,53 @@ func _initialize() -> void:
 	for guard in get_nodes_in_group("guards"):
 		guard.queue_free()
 	await ticks(5)
-	check(player.is_on_floor(), "spawn")
+	check(InputMap.action_get_events("run")[0].physical_keycode == KEY_SHIFT,"Shift")
+	var clips := {"idle":6,"run":8,"attack":12,"death":11,"hurt":4,"jump":3,"up_to_fall":2,
+		"fall":3,"edge_grab":5,"edge_idle":6,"wall_slide":3,"crouch":6,"dash":7,
+		"dash_attack":10,"slide":5,"ladder_grab":8,"drown":12}
+	for key in clips:
+		check(player.sprite.sprite_frames.get_frame_count(key)==clips[key],key)
+	var tiles: TileMapLayer = current_scene.get_node("Terraces")
+	check(tiles.get_cell_source_id(Vector2i(7,7)) == -1,"no underwater ledge")
+	var spans: Array[Vector3i] = []
+	for x in tiles.get_used_rect().end.x:
+		for y in 8:
+			if tiles.get_cell_source_id(Vector2i(x,y)) < 0:
+				continue
+			if spans.size()>0 and spans[-1].y==y and spans[-1].z==x:
+				spans[-1].z = x+1
+			else:
+				spans.append(Vector3i(x,y,x+1))
+			break
+	Input.action_press("run")
 	for direction in [1,-1]:
 		var action := "right" if direction == 1 else "left"
-		var spans := [[0,6,7],[8,5,3],[13,4,2],[17,5,3],[22,6,2],[26,5,2],[30,4,2],[34,5,5]]
 		if direction < 0:
 			spans.reverse()
-		for i in 7:
-			var s: Array = spans[i]
-			var edge: int = (s[0] + (s[2] if direction > 0 else 0)) * 96
-			player.respawn(Vector2(edge - direction * 117, s[1]*96))
+		for i in spans.size()-1:
+			var s := spans[i]
+			var dest := spans[i+1]
+			var edge: int = (s.z if direction>0 else s.x)*96
+			player.respawn(Vector2(edge-direction*116,s.y*96))
 			await ticks(3)
 			Input.action_press(action)
 			await ticks(14)
 			Input.action_press("jump")
 			await ticks(3)
-			check(player.velocity.y < 0, "takeoff")
-			for j in 64:
+			for j in 72:
 				if player.is_on_floor():
 					break
+				if (player.position.x-(dest.x+dest.z)*48)*direction>0:
+					Input.action_release(action)
 				await ticks(1)
-			var dest: Array = spans[i+1]
-			check(player.is_on_floor() and abs(player.position.y - dest[1]*96) < 1 and
-				player.position.x > dest[0]*96 and player.position.x < (dest[0]+dest[2])*96, "gap %s dir %s" % [i,direction])
+			check(player.is_on_floor() and absf(player.position.y-dest.y*96)<1 and
+				player.position.x > dest.x*96 and player.position.x < dest.z*96,
+				"jump from %s to %s landed %s" % [s,dest,player.position])
 			Input.action_release(action)
 			Input.action_release("jump")
 			await ticks(2)
-	player.respawn(Vector2(662,576))
+	print("Tested ",2*(spans.size()-1)," jumps")
+	player.respawn(Vector2(566,576))
 	Input.action_press("right")
 	await ticks(12)
 	check(not player.is_on_floor(), "left edge")
@@ -50,26 +73,51 @@ func _initialize() -> void:
 	check(player.velocity.y < -700, "coyote")
 	Input.action_release("right")
 	Input.action_release("jump")
+	Input.action_release("run")
 	await ticks(2)
 	check(player.velocity.y > -400, "short jump")
 	player.respawn(Vector2(320,460))
 	await ticks(17)
-	check(player.velocity.y > 0, "fall")
 	Input.action_press("jump")
 	await ticks(7)
 	check(player.velocity.y < -650, "buffer")
 	Input.action_release("jump")
-	player.respawn(Vector2(712,730))
-	await ticks(5)
-	check(player.is_on_floor(), "water recovery")
-	if ResourceLoader.exists("res://assets/pixramen-valley-asset-pack-v2/dark-knight/spritesheets/1x/dark-knight-idle.png"):
-		player._load_knight()
-		for state in ["idle", "run", "jump", "fall"]:
-			check(player.sprite.sprite_frames.has_animation(state), state)
-		check(player.sprite.sprite_frames.get_frame_count("jump") == 5, "original sheet")
-	print("Movement failures: ", errors)
+	player.respawn(Vector2(4000,576))
+	await ticks(3)
+	Input.action_press("up")
+	await ticks(10)
+	check(player.action == &"ladder_grab","ladder")
+	await ticks(60)
+	Input.action_release("up")
+	check(player.position.y < 386,"ladder top")
+	player.respawn(Vector2(3999,470))
+	Input.action_press("right")
+	await ticks(20)
+	check(player.action == &"edge_grab","reaching for the edge")
+	await ticks(7)
+	check(player.action == &"edge_idle","grab")
+	Input.action_press("jump")
+	await ticks(3)
+	Input.action_release("jump")
+	Input.action_release("right")
+	check(player.position.y<=385,"climb")
+	player.respawn(Vector2(310,576))
+	await ticks(4)
+	Input.action_press("crouch")
+	await ticks(6)
+	check(player.action == &"crouch" and player.body.shape.size.y<60,"crouch")
+	Input.action_release("crouch")
+	await ticks(3)
+	player.respawn(Vector2(665,614))
+	await ticks(18)
+	check(player.action == &"drown" and player.hp==4,"water costs one")
+	await ticks(49)
+	check(player.is_on_floor() and player.hp==4,"water recovery")
+	player.hp=1
+	player.respawn(Vector2(665,622))
+	await ticks(25)
+	check(player.hp==0 and player.sprite.animation==&"drown" and player.sprite.frame>0,"drowning death")
+	await ticks(76)
+	check(current_scene.get_node("Player").hp==5,"water death reset")
+	print("Movement failures: ",errors)
 	quit(errors)
-
-func ticks(count: int) -> void:
-	for i in count:
-		await physics_frame

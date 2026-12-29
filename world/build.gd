@@ -20,7 +20,13 @@ func _initialize() -> void:
 	layer.name = "Terraces"
 	layer.tile_set = tiles
 	# Start column, height row, width.
-	for span in [[0,6,6],[8,5,3],[13,4,2],[17,5,3],[22,6,2],[26,5,2],[30,4,2],[34,5,5]]:
+	for span in [
+		[0,6,6],[8,5,9],[17,4,5],[22,6,8],
+		[32,6,10],[42,4,5],[47,3,7],[54,4,5],[59,6,8],
+		[69,5,5],[76,5,3],[81,4,10],[91,6,9],
+		[102,6,6],[108,5,5],[113,3,8],[121,4,7],[128,6,5],
+		[135,6,8],[143,4,5],[148,3,5],[153,5,10]
+	]:
 		for x in range(span[0], span[0]+span[2]):
 			for y in range(span[1], 8):
 				layer.set_cell(Vector2i(x,y), 0, Vector2i(0 if y == span[1] else 1,0))

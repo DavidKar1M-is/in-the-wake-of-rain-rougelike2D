@@ -26,24 +26,30 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.0ab** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
+**Playable prototype · 0.1.1aac** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
-3. Open the project and press <kbd>F5</kbd>. The courier starts under the glasshouse lanterns.
+3. Open the project and press <kbd>F5</kbd>. The courier starts by the waterfall.
 
 ## Controls
 
 | Action | Input |
 | --- | --- |
-| Run | <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> |
-| Jump | <kbd>Space</kbd>, <kbd>W</kbd> or <kbd>↑</kbd>. Release early for a shorter jump. |
-| Swing your sword | <kbd>J</kbd> or left click, on the ground or in midair |
+| Walk | <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> |
+| Run | Hold <kbd>Shift</kbd> while moving |
+| Jump | <kbd>Space</kbd>. Release early for a short jump. |
+| Two-hit combo | <kbd>J</kbd> or left click, on the ground or in midair |
+| Slide | <kbd>V</kbd> on the ground. The guard cannot hit you during the slide. |
+| Crouch | Hold <kbd>C</kbd> |
+| Dash | <kbd>X</kbd>. Attack during the dash for a rushing strike. |
+| Climb a ladder | <kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd> |
+| Catch a ledge | Hold toward the wall while falling. Press <kbd>Space</kbd> to climb or <kbd>C</kbd> to drop. |
 | Restart the level | <kbd>R</kbd> |
 
-You have **5 HP** and each guard has **3 HP**. Face the guard before you swing. Only frames four and five deal damage, and each swing can hit a target just once. If you need room, draw the guard away from his post until he turns back.
+The courier starts with **5 HP**. Each guard has **3 HP**. A guard can cross a gap and turn between strikes. Slide through the blade, then move clear of the follow-up. Break line of sight to lose the patrol.
 
-Fall into the canal and you’ll return to your last platform with your remaining health. Lose your last hit point and the level restarts.
+Falling into the water costs **1 HP**, even during a slide. You return to your last platform unless you lose your final hit point. In that case, the courier sinks and the level restarts.
 
 ## Gallery
 
@@ -57,6 +63,10 @@ Fall into the canal and you’ll return to your last platform with your remainin
 ## Updates
 
 <!-- Add one English paragraph per game version here, newest first. -->
+
+### 0.1.1aac · From the falls to the gate
+
+The waterfall, orangery, mill, bridge and gate now form one continuous route. Sprint across long terraces, catch ledges and climb ladders with the newly animated pixel-art courier. Guards chase you beyond their posts, jump gaps and turn to follow you through two different sword combos. Slide to dodge, then counter with a dash attack. The hidden underwater ledge is gone, and falling into the canal now costs one health segment.
 
 ### [0.1.0ab](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/commit/d1b2d8169a3a1b36a968b43177d1581c791d0e8a) · The first patrol
 
@@ -72,12 +82,12 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 <summary><strong>Scenes, animation and tuning</strong></summary>
 
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
-- [Courier animations](player/courier.tres) cover idle, run, jump and fall. [Sword timing](player/player.gd) controls the active frames of each swing.
+- [Courier animations](player/scarf.tres) contain 17 clips, including a separate drowning sequence. [Sword timing](player/player.gd) controls the active frames of each swing.
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range and chase distance in the Inspector.
 - [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`.
 - [Terraces](world/terraces.tscn) contains an editable `TileMapLayer` with collision shapes. **Running [the terrain builder](world/build.gd) overwrites manual edits to this scene.**
 
-The default courier is included. To use the optional Pixramen knight, place the original `dark-knight-*.png` sheets for `idle`, `run`, `jump`, `falling` and `normal-combo-a` in `assets/pixramen-valley-asset-pack-v2/dark-knight/spritesheets/1x/`. Then enable **Use Original Knight** on the Player node. The Pixramen pack is distributed separately.
+The original pixel courier and animation source are included. Run `node tools/animate.mjs` with Node.js 26 from the project root to regenerate the atlas. Animation reference by [Clembod](https://clembod.itch.io/). The reference sprite pack is not included.
 
 </details>
 
@@ -91,7 +101,7 @@ godot --headless --fixed-fps 60 --script tests/movement.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 ```
 
-The movement test crosses all seven gaps in both directions and checks coyote time, jump buffering, short jumps and water recovery. The combat test checks pursuit, retreat, attack timing, knockback, death, respawning and the fixed waterline.
+The movement test crosses all 21 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, both combos, dodge timing, knockback, death, respawning and the fixed waterline.
 
 </details>
 
@@ -99,15 +109,15 @@ The movement test crosses all seven gaps in both directions and checks coyote ti
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.0ab (ZIP, 42.7 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.0ab/In-the-Wake-of-Rain-0.1.0ab-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.1aac (ZIP, 51.4 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.1aac/In-the-Wake-of-Rain-0.1.1aac-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
-Try crossing the Moonlit Canal in both directions. Check whether the water stays level when you jump, then try hitting a guard on the ground and in midair. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
+Try crossing the Moonlit Canal in both directions. Try crossing behind a guard during a wind-up, then try sliding through the same attack. Check that falling into the water costs exactly one hit point. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
 
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-`dda11b2f51bda9ddc45bc551b0b9dd6f4d8f5bf8b1427b6fae777b649191d952`
+`bda970382a91e0ca0baf680dc68524cb93bf8199f68caef2eb3219874252240e`
 
 </details>

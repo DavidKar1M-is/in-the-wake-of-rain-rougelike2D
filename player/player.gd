@@ -1,119 +1,244 @@
 extends "res://combat/fighter.gd"
 
 @export var speed := 420.0
+@export var walk_speed := 245.0
 @export var acceleration := 3100.0
 @export var braking := 3900.0
 @export var gravity := 1950.0
-@export var jump_speed := 880.0
+@export var jump_speed := 918.0
 @export var coyote_time := 0.11
 @export var jump_buffer := 0.14
-@export var use_original_knight := false
+@export var slide_speed := 560.0
+@export var dash_speed := 670.0
 
-var attack_time := -1.0
-var death_time := 0.0
+@onready var body: CollisionShape2D = $Body
 var grace := 0.0
 var buffered := 0.0
+var action: StringName = &""
+var elapsed := 0.0
+var death_time := 0.0
+var dodge_cd := 0.0
+var dash_cd := 0.0
+var detached := 0.0
+var ledge := Vector2.ZERO
+var ladder: Node2D
+var water_y := 619.0
 
-func _ready() -> void:
-	super._ready()
-	if use_original_knight:
-		_load_knight()
+func _action(next: StringName) -> void:
+	action = next
+	elapsed = 0
+	struck.clear()
+	hitbox = Rect2()
+	if next:
+		sprite.speed_scale = 1
+		sprite.stop()
+		sprite.play(next)
+		sprite.pause()
+	body.shape.size.y = 52 if next in [&"slide",&"crouch"] else 102
+	body.position.y = -body.shape.size.y / 2
+
+func _pose(delta: float) -> bool:
+	var frames := sprite.sprite_frames
+	var f := int(elapsed * frames.get_animation_speed(action) + 0.0001)
+	var count := frames.get_frame_count(action)
+	sprite.frame = mini(count - 1, f)
+	elapsed += delta
+	return f >= count
 
 func _physics_process(delta: float) -> void:
 	tick_status(delta)
-	if hp == 0 or stun > 0:
-		recover_motion(delta)
+	dodge_cd = maxf(0,dodge_cd-delta)
+	dash_cd = maxf(0,dash_cd-delta)
+	detached = maxf(0,detached-delta)
+	if action == &"drown":
+		_pose(delta)
+		position.y = water_y + 24 + 85 * pow(minf(1,elapsed/1.2),2) + 7*sin(elapsed*13)
 		if hp == 0:
 			death_time += delta
-			var fall := minf(1, death_time * 3)
-			sprite.rotation = -facing * fall * 1.5
-			sprite.position.y = lerpf(-155 if use_original_knight else -57.6, -19, fall)
-			sprite.modulate.a = clampf(1.45 - death_time,0,1)
 		return
-	sprite.modulate.a = 0.55 if immunity > 0 and int(immunity * 15) % 2 else 1.0
-	var axis := Input.get_axis("left", "right")
-	var rate := acceleration if axis else braking
-	velocity.x = move_toward(velocity.x, axis * speed, rate * delta)
-	if attack_time < 0:
-		face(axis)
-		if Input.is_action_just_pressed("attack"):
-			attack_time = 0
-			struck.clear()
-
-	buffered = jump_buffer if Input.is_action_just_pressed("jump") else maxf(0, buffered - delta)
-	grace = coyote_time if is_on_floor() else maxf(0, grace - delta)
-	if buffered > 0 and grace > 0:
-		velocity.y = -jump_speed
-		buffered = 0
-		grace = 0
-	if not Input.is_action_pressed("jump") and velocity.y < -380:
-		velocity.y = -380
-	velocity.y = minf(velocity.y + gravity * delta, 1180)
-	move_and_slide()
-	if attack_time >= 0:
-		var frame := int(attack_time * 17)
-		if frame < 8:
-			attack_time += delta
-			sprite.hide()
-			$Sword.pose(frame, facing)
-			if frame == 3:
-				strike(&"guards", 103, 103, 60)
-			elif frame == 4:
-				strike(&"guards", 90, 65, 49)
+	if hp == 0:
+		death_time += delta
+		_pose(delta)
+		recover_motion(delta)
+		return
+	if stun > 0:
+		_pose(delta)
+		recover_motion(delta)
+		return
+	if action == &"hurt":
+		_action(&"")
+	# End movement and invulnerability on the same tick, before processing input.
+	if action in [&"slide",&"dash",&"dash_attack",&"attack"]:
+		var frames := sprite.sprite_frames
+		if elapsed * frames.get_animation_speed(action) + 0.0001 >= frames.get_frame_count(action):
+			velocity.x = clampf(velocity.x,-speed,speed)
+			_action(&"")
+	sprite.modulate.a = 0.55 if immunity > 0 and int(immunity*15)%2 else 1.0
+	var axis := Input.get_axis("left","right")
+	var up := Input.is_action_pressed("up")
+	var low := Input.is_action_pressed("crouch")
+	var jump := Input.is_action_just_pressed("jump")
+	if action in [&"edge_grab",&"edge_idle",&"ladder_grab"]:
+		_climb(delta,axis,jump,up,low)
+		return
+	if not action and detached <= 0 and (up or Input.is_action_pressed("down")):
+		for rail in get_tree().get_nodes_in_group("ladders"):
+			if rail.in_reach(global_position,up):
+				ladder = rail
+				_action(&"ladder_grab")
+				velocity = Vector2.ZERO
+				global_position.x = rail.global_position.x
+				return
+	jump = jump or Input.is_action_just_pressed("up")
+	if action == &"crouch" and (not low or jump or not is_on_floor()):
+		_action(&"")
+		if not jump and is_on_floor():
+			sprite.animation = &"crouch"
+			sprite.frame = 5
+			sprite.pause()
 			return
-		_end_attack()
-	if is_on_floor():
-		sprite.play(&"run" if absf(velocity.x) > 12 else &"idle")
+	if not action or action == &"crouch":
+		face(axis)
+		if Input.is_action_just_pressed("slide") and is_on_floor() and dodge_cd <= 0:
+			_action(&"slide")
+			dodge_cd = 0.60
+			immunity = 0
+		elif Input.is_action_just_pressed("dash") and dash_cd <= 0:
+			_action(&"dash")
+			dash_cd = 0.75
+		elif Input.is_action_just_pressed("attack"):
+			_action(&"attack")
+		elif low and is_on_floor() and not jump and not action:
+			_action(&"crouch")
+	if action == &"dash" and Input.is_action_just_pressed("attack"):
+		_action(&"dash_attack")
+	var pace := speed if Input.is_action_pressed("run") else walk_speed
+	if action == &"crouch":
+		pace = 65
+	velocity.x = move_toward(velocity.x,axis*pace,(acceleration if axis else braking)*delta)
+	if action == &"slide":
+		velocity.x = slide_speed*facing
+	elif action == &"dash" or (action == &"dash_attack" and elapsed < 0.2):
+		velocity.x = dash_speed*facing
+	grace = coyote_time if is_on_floor() else maxf(0,grace-delta)
+	buffered = jump_buffer if jump else maxf(0,buffered-delta)
+	if buffered > 0 and grace > 0 and action not in [&"slide",&"dash"]:
+		velocity.y = -jump_speed
+		grace = 0
+		buffered = 0
+	if not (Input.is_action_pressed("jump") or up) and velocity.y < -380:
+		velocity.y = -380
+	velocity.y = minf(velocity.y + gravity*delta,1180)
+	if action == &"dash":
+		velocity.y = 0
+	if not action and is_on_wall() and axis and velocity.y > 0:
+		velocity.y = minf(velocity.y,150)
+	move_and_slide()
+	if action:
+		_animate_action(delta)
 	else:
-		sprite.play(&"jump" if velocity.y < 0 else &"fall")
+		_locomotion(axis)
 
-func _end_attack() -> void:
-	attack_time = -1
-	$Sword.hide()
-	sprite.show()
-	hitbox = Rect2()
+func _animate_action(delta: float) -> void:
+	if action == &"crouch":
+		_pose(delta)
+		sprite.frame = mini(4,sprite.frame)
+		if elapsed > 0.35:
+			elapsed = 0.14
+		return
+	_pose(delta)
+	if action == &"attack":
+		if sprite.frame in [5,6,7]:
+			strike(&"guards", 105, 106, 87)
+		elif sprite.frame in [9,10]:
+			if not struck.has("second"):
+				struck.clear()
+				struck["second"] = true
+			strike(&"guards", 103, 114, 90)
+	elif action == &"dash_attack" and sprite.frame in [3,4,5,6,7]:
+		strike(&"guards", 116, 92, 67)
+
+func _locomotion(axis: float) -> void:
+	sprite.speed_scale = 1
+	if is_on_floor():
+		if absf(velocity.x)>12:
+			sprite.speed_scale = clampf(absf(velocity.x)/speed,0.5,1)
+			sprite.play(&"run")
+		else:
+			sprite.play(&"idle")
+	elif is_on_wall() and axis and velocity.y >= 0 and detached <= 0 and not Input.is_action_pressed("crouch"):
+		var probe := global_position + Vector2(facing*24,0)
+		var ray := PhysicsRayQueryParameters2D.create(probe-Vector2(0,120),probe,1)
+		var hit := get_world_2d().direct_space_state.intersect_ray(ray)
+		if hit and hit.normal.y < -0.8 and position.y - hit.position.y >= 50 and hit.position.y + 104 < water_y:
+			ledge = hit.position
+			position.y = ledge.y + 104
+			velocity = Vector2.ZERO
+			_action(&"edge_grab")
+		else:
+			sprite.play(&"wall_slide")
+	else:
+		sprite.play(&"jump" if velocity.y < -145 else (&"up_to_fall" if velocity.y < 145 else &"fall"))
+
+func _climb(delta: float, axis: float, jump: bool, up: bool, low: bool) -> void:
+	var down := Input.is_action_pressed("down")
+	if action == &"ladder_grab":
+		var vertical := int(down)-int(up)
+		if jump or low or axis:
+			_action(&"")
+			detached = 0.3
+			velocity.y = -jump_speed if jump else 0.0
+			grace = 0
+			return
+		position.y += vertical * delta * 185
+		sprite.frame = int(absf(position.y-ladder.position.y)/9)%8
+		if position.y <= ladder.position.y or position.y >= ladder.position.y+ladder.get("height"):
+			var top := position.y <= ladder.position.y
+			position.y = ladder.position.y if top else ladder.position.y+ladder.get("height")
+			if top:
+				position.x += 58
+			_action(&"")
+			detached = 0.25
+		return
+	if jump or up:
+		global_position = ledge + Vector2(facing*21,-1)
+		velocity = Vector2.ZERO
+		_action(&"")
+	elif low or down or axis*facing < 0:
+		detached = 0.35
+		_action(&"")
+	elif action == &"edge_grab" and _pose(delta):
+		_action(&"edge_idle")
+		sprite.play()
 
 func take_hit(direction: int) -> void:
-	if hp <= 0 or immunity > 0:
+	if hp == 0 or immunity > 0 or action in [&"slide",&"drown"]:
 		return
-	_end_attack()
-	sprite.pause()
 	super.take_hit(direction)
+	_action(&"death" if hp == 0 else &"hurt")
 
-func respawn(point: Vector2) -> void:
-	_end_attack()
-	hp = max_hp
+func submerge(level: float) -> void:
+	if action == &"drown" or hp == 0:
+		return
+	water_y = level
+	hp -= 1
 	stun = 0
 	immunity = 0
-	death_time = 0
-	sprite.rotation = 0
-	sprite.position.y = -155 if use_original_knight else -57.6
 	sprite.modulate.a = 1
+	velocity = Vector2.ZERO
+	_action(&"drown")
+	if hp == 0:
+		died.emit()
+
+func respawn(point: Vector2) -> void:
+	_action(&"")
 	global_position = point
 	velocity = Vector2.ZERO
 	grace = 0
 	buffered = 0
+	death_time = 0
+	stun = 0
+	immunity = 0
+	sprite.modulate.a = 1
+	sprite.play(&"idle")
 	reset_physics_interpolation()
-
-func _load_knight() -> void:
-	const PATH := "res://assets/pixramen-valley-asset-pack-v2/dark-knight/spritesheets/1x/dark-knight-%s.png"
-	var frames := SpriteFrames.new()
-	for state in ["idle", "run", "jump", "fall"]:
-		var path := PATH % ("falling" if state == "fall" else state)
-		if not ResourceLoader.exists(path):
-			push_warning("Missing optional Pixramen sheet: " + path)
-			return
-		var sheet := load(path) as Texture2D
-		frames.add_animation(state)
-		frames.set_animation_speed(state, 4 if state == "idle" else 14)
-		frames.set_animation_loop(state, state != "jump")
-		for i in range(sheet.get_width() / 64):
-			var frame := AtlasTexture.new()
-			frame.atlas = sheet
-			frame.region = Rect2(i * 64, 0, 64, 64)
-			frames.add_frame(state, frame)
-	use_original_knight = true
-	sprite.sprite_frames = frames
-	sprite.scale = Vector2(5, 5)
-	sprite.position = Vector2(0, -155)
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
