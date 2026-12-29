@@ -96,3 +96,18 @@ The movement test crosses all seven gaps in both directions and checks coyote ti
 </details>
 
 [↑ Back to the menu](#menu)
+
+## For playtesters
+
+**[Download the Windows x64 playtest · 0.1.0ab (ZIP, 42.7 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.0ab/In-the-Wake-of-Rain-0.1.0ab-Windows-x64.zip)**
+
+Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
+
+Try crossing the Moonlit Canal in both directions. Check whether the water stays level when you jump, then try hitting a guard on the ground and in midair. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
+
+<details>
+<summary>Verify the ZIP (SHA-256)</summary>
+
+`dda11b2f51bda9ddc45bc551b0b9dd6f4d8f5bf8b1427b6fae777b649191d952`
+
+</details>
