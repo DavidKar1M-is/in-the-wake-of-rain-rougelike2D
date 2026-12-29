@@ -12,11 +12,13 @@ func _initialize() -> void:
 	change_scene_to_file("res://world/canal.tscn")
 	await scene_changed
 	player = current_scene.get_node("Player")
+	for guard in get_nodes_in_group("guards"):
+		guard.queue_free()
 	await ticks(5)
 	check(player.is_on_floor(), "spawn")
 	for direction in [1,-1]:
 		var action := "right" if direction == 1 else "left"
-		var spans := [[0,6,6],[8,5,3],[13,4,2],[17,5,3],[22,6,2],[26,5,2],[30,4,2],[34,5,5]]
+		var spans := [[0,6,7],[8,5,3],[13,4,2],[17,5,3],[22,6,2],[26,5,2],[30,4,2],[34,5,5]]
 		if direction < 0:
 			spans.reverse()
 		for i in 7:
@@ -39,7 +41,7 @@ func _initialize() -> void:
 			Input.action_release(action)
 			Input.action_release("jump")
 			await ticks(2)
-	player.respawn(Vector2(566,576))
+	player.respawn(Vector2(662,576))
 	Input.action_press("right")
 	await ticks(12)
 	check(not player.is_on_floor(), "left edge")
@@ -57,7 +59,7 @@ func _initialize() -> void:
 	await ticks(7)
 	check(player.velocity.y < -650, "buffer")
 	Input.action_release("jump")
-	player.respawn(Vector2(666,730))
+	player.respawn(Vector2(712,730))
 	await ticks(5)
 	check(player.is_on_floor(), "water recovery")
 	if ResourceLoader.exists("res://assets/pixramen-valley-asset-pack-v2/dark-knight/spritesheets/1x/dark-knight-idle.png"):

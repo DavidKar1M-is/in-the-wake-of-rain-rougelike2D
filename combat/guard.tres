@@ -1,0 +1,48 @@
+[gd_resource type="SpriteFrames" format=3]
+[ext_resource type="Texture2D" path="res://art/guard.png" id="1"]
+[sub_resource type="AtlasTexture" id="g0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 410, 450)
+margin = Rect2(145, 17, 290, 50)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g1"]
+atlas = ExtResource("1")
+region = Rect2(410, 0, 480, 450)
+margin = Rect2(117, 24, 220, 50)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g2"]
+atlas = ExtResource("1")
+region = Rect2(890, 0, 415, 450)
+margin = Rect2(155, 26, 285, 50)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g3"]
+atlas = ExtResource("1")
+region = Rect2(1305, 0, 469, 450)
+margin = Rect2(136, 24, 231, 50)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g4"]
+atlas = ExtResource("1")
+region = Rect2(0, 450, 390, 437)
+margin = Rect2(156, 26, 310, 63)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g5"]
+atlas = ExtResource("1")
+region = Rect2(390, 450, 540, 437)
+margin = Rect2(132, 31, 160, 63)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g6"]
+atlas = ExtResource("1")
+region = Rect2(930, 450, 360, 437)
+margin = Rect2(190, 26, 340, 63)
+filter_clip = true
+[sub_resource type="AtlasTexture" id="g7"]
+atlas = ExtResource("1")
+region = Rect2(1290, 450, 484, 437)
+margin = Rect2(110, 23, 216, 63)
+filter_clip = true
+[resource]
+animations = [{"name": &"idle", "loop": true, "speed": 9.0, "frames": [{"duration": 1.0, "texture": SubResource("g0")}]},
+{"name": &"walk", "loop": true, "speed": 9.0, "frames": [{"duration": 1.0, "texture": SubResource("g1")},{"duration": 1.0, "texture": SubResource("g2")},{"duration": 1.0, "texture": SubResource("g3")},{"duration": 1.0, "texture": SubResource("g2")}]},
+{"name": &"attack", "loop": true, "speed": 9.0, "frames": [{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g4")},{"duration": 1.0, "texture": SubResource("g5")},{"duration": 1.0, "texture": SubResource("g5")},{"duration": 1.0, "texture": SubResource("g5")},{"duration": 1.0, "texture": SubResource("g6")},{"duration": 1.0, "texture": SubResource("g0")},{"duration": 1.0, "texture": SubResource("g0")},{"duration": 1.0, "texture": SubResource("g0")}]},
+{"name": &"hurt", "loop": true, "speed": 9.0, "frames": [{"duration": 1.0, "texture": SubResource("g6")}]},
+{"name": &"dead", "loop": true, "speed": 9.0, "frames": [{"duration": 1.0, "texture": SubResource("g7")}]}]

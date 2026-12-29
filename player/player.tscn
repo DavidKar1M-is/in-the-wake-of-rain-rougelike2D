@@ -3,10 +3,15 @@
 [ext_resource type="Script" path="res://player/player.gd" id="1"]
 [ext_resource type="SpriteFrames" path="res://player/courier.tres" id="2"]
 
+[ext_resource type="Script" path="res://combat/sword.gd" id="3"]
+
 [sub_resource type="RectangleShape2D" id="body"]
 size = Vector2(36, 102)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["hero"]]
+z_index = 1
+collision_layer = 2
+collision_mask = 1
 script = ExtResource("1")
 floor_snap_length = 5.0
 
@@ -21,3 +26,7 @@ texture_filter = 4
 sprite_frames = ExtResource("2")
 animation = &"idle"
 autoplay = "idle"
+
+[node name="Sword" type="Node2D" parent="."]
+visible = false
+script = ExtResource("3")
