@@ -1,0 +1,186 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://player/rig/blade.gd" id="blade"]
+
+[ext_resource type="Script" path="res://player/rig/neil_rig.gd" id="script"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/Pelvis.png" id="Pelvis"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/Torso.png" id="Torso"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/Head.png" id="Head"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/Collar.png" id="Collar"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/Scarf.png" id="Scarf"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/CoatBack.png" id="CoatBack"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/FarThigh.png" id="FarThigh"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/FarShin.png" id="FarShin"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/FarBoot.png" id="FarBoot"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/NearThigh.png" id="NearThigh"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/NearShin.png" id="NearShin"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/NearBoot.png" id="NearBoot"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/Coat.png" id="Coat"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/FarArm.png" id="FarArm"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/FarForearm.png" id="FarForearm"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/FarHand.png" id="FarHand"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/NearArm.png" id="NearArm"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/NearForearm.png" id="NearForearm"]
+[ext_resource type="Texture2D" path="res://art/neil_parts/NearHand.png" id="NearHand"]
+
+[node name="NeilRig" type="Node2D"]
+texture_filter = 2
+scale = Vector2(0.53, 0.53)
+script = ExtResource("script")
+
+[node name="Pelvis" type="Sprite2D" parent="."]
+position = Vector2(0, -111)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("Pelvis")
+centered = false
+offset = Vector2(-18, -10)
+
+[node name="Torso" type="Sprite2D" parent="Pelvis"]
+position = Vector2(0, -5)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("Torso")
+centered = false
+offset = Vector2(-19, -53)
+
+[node name="Head" type="Sprite2D" parent="Pelvis/Torso"]
+position = Vector2(3, -55)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("Head")
+centered = false
+offset = Vector2(-20, -36)
+
+[node name="Collar" type="Sprite2D" parent="Pelvis/Torso"]
+position = Vector2(0, -50)
+z_as_relative = false
+z_index = 2
+texture = ExtResource("Collar")
+centered = false
+offset = Vector2(-20, -11)
+
+[node name="Scarf" type="Sprite2D" parent="Pelvis/Torso"]
+position = Vector2(-10, -50)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("Scarf")
+centered = false
+offset = Vector2(-86, -1)
+
+[node name="CoatBack" type="Sprite2D" parent="Pelvis"]
+position = Vector2(0, 1)
+z_as_relative = false
+z_index = 0
+texture = ExtResource("CoatBack")
+centered = false
+offset = Vector2(-28, -7)
+
+[node name="FarThigh" type="Sprite2D" parent="Pelvis"]
+position = Vector2(10, 5)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("FarThigh")
+centered = false
+offset = Vector2(-10, -8)
+
+[node name="FarShin" type="Sprite2D" parent="Pelvis/FarThigh"]
+position = Vector2(3, 50)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("FarShin")
+centered = false
+offset = Vector2(-11, -4)
+
+[node name="FarBoot" type="Sprite2D" parent="Pelvis/FarThigh/FarShin"]
+position = Vector2(-1, 41)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("FarBoot")
+centered = false
+offset = Vector2(-7, -3)
+
+[node name="NearThigh" type="Sprite2D" parent="Pelvis"]
+position = Vector2(-6, 5)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("NearThigh")
+centered = false
+offset = Vector2(-26, -8)
+
+[node name="NearShin" type="Sprite2D" parent="Pelvis/NearThigh"]
+position = Vector2(-18, 52)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("NearShin")
+centered = false
+offset = Vector2(-10, -8)
+
+[node name="NearBoot" type="Sprite2D" parent="Pelvis/NearThigh/NearShin"]
+position = Vector2(-4, 39)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("NearBoot")
+centered = false
+offset = Vector2(-7, -2)
+
+[node name="Coat" type="Sprite2D" parent="Pelvis"]
+position = Vector2(-8, 0)
+z_as_relative = false
+z_index = 1
+texture = ExtResource("Coat")
+centered = false
+offset = Vector2(-65, -3)
+
+[node name="FarArm" type="Sprite2D" parent="Pelvis/Torso"]
+position = Vector2(14, -37)
+z_as_relative = false
+z_index = 0
+texture = ExtResource("FarArm")
+centered = false
+offset = Vector2(-6, -7)
+
+[node name="FarForearm" type="Sprite2D" parent="Pelvis/Torso/FarArm"]
+position = Vector2(4, 25)
+z_as_relative = false
+z_index = 0
+texture = ExtResource("FarForearm")
+centered = false
+offset = Vector2(-5, -3)
+
+[node name="FarHand" type="Sprite2D" parent="Pelvis/Torso/FarArm/FarForearm"]
+position = Vector2(7, 25)
+z_as_relative = false
+z_index = 0
+texture = ExtResource("FarHand")
+centered = false
+offset = Vector2(-5, -4)
+
+[node name="NearArm" type="Sprite2D" parent="Pelvis/Torso"]
+position = Vector2(-10, -37)
+z_as_relative = false
+z_index = 2
+texture = ExtResource("NearArm")
+centered = false
+offset = Vector2(-14, -6)
+
+[node name="NearForearm" type="Sprite2D" parent="Pelvis/Torso/NearArm"]
+position = Vector2(-9, 23)
+z_as_relative = false
+z_index = 2
+texture = ExtResource("NearForearm")
+centered = false
+offset = Vector2(-10, -3)
+
+[node name="NearHand" type="Sprite2D" parent="Pelvis/Torso/NearArm/NearForearm"]
+position = Vector2(3, 27)
+z_as_relative = false
+z_index = 2
+texture = ExtResource("NearHand")
+centered = false
+offset = Vector2(-5, -2)
+
+[node name="Sword" type="Node2D" parent="Pelvis/Torso/NearArm/NearForearm/NearHand"]
+visible = false
+position = Vector2(1,8)
+script = ExtResource("blade")
+show_behind_parent = true

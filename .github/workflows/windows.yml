@@ -1,0 +1,77 @@
+name: Windows playtest
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check version and install Godot
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^config\/version="\(.*\)"/\1/p' project.godot)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "$GITHUB_REF_NAME" = "v$version"; fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          cd "$RUNNER_TEMP"
+          base=https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable
+          curl -fLsS --retry 3 "${base}_linux.x86_64.zip" -o editor.zip
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  editor.zip" | sha256sum -c
+          unzip -q editor.zip
+          mv Godot_v4.8-stable_linux.x86_64 godot
+          chmod +x godot
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Import assets and test both stages
+        run: |
+          set -euo pipefail
+          godot --headless --import 2>&1 | tee "$RUNNER_TEMP/import.log"
+          if grep -E '^(SCRIPT )?ERROR:' "$RUNNER_TEMP/import.log"; then exit 1; fi
+          for suite in approach fixes movement combat canal_update; do
+            log="$RUNNER_TEMP/$suite.log"
+            timeout 150 godot --headless --fixed-fps 60 --script "res://tests/$suite.gd" 2>&1 | tee "$log"
+            grep -q 'failures: 0' "$log"
+            if grep -q 'SCRIPT ERROR:' "$log"; then exit 1; fi
+          done
+      - name: Export embedded Windows executable and test ZIP
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/windows"
+          templates="$HOME/.local/share/godot/export_templates/4.8.stable"
+          mkdir -p "$out" "$templates"
+          curl -fLsS --retry 3 https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.tpz"
+          echo "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  $RUNNER_TEMP/templates.tpz" | sha256sum -c
+          unzip -qj "$RUNNER_TEMP/templates.tpz" 'templates/windows*' 'templates/version.txt' -d "$templates"
+          godot --headless --export-release Windows "$out/InTheWakeOfRain.exe" 2>&1 | tee "$RUNNER_TEMP/export.log"
+          if grep -E '^(SCRIPT )?ERROR:' "$RUNNER_TEMP/export.log"; then exit 1; fi
+          cd "$out"
+          file InTheWakeOfRain.exe | grep 'PE32+'
+          test "$(tail -c 4 InTheWakeOfRain.exe)" = GDPC
+          file="In-the-Wake-of-Rain-$VERSION-Windows-x64.zip"
+          zip -9 "$file" ./*
+          unzip -t "$file"
+          sha256sum "$file" > "$file.sha256"
+      - name: Publish verified archive
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/windows"
+          file="In-the-Wake-of-Rain-$VERSION-Windows-x64.zip"
+          notes=$(awk '/^### / { getline; getline; print; exit }' "$GITHUB_WORKSPACE/README.md")
+          gh release create "$GITHUB_REF_NAME" "$file" "$file.sha256" --verify-tag --repo "$GITHUB_REPOSITORY" \
+            --title "In the Wake of Rain $VERSION · Windows playtest" \
+            --notes "$notes
+
+          Extract the ZIP and run InTheWakeOfRain.exe on Windows x64. The source archives are for Godot."

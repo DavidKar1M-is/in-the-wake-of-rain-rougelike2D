@@ -1,6 +1,7 @@
 extends Area2D
 
 signal impact(point: Vector2, direction: int)
+@export var portrait: Texture2D
 var hp := 1
 var hits := 0
 var sway: Tween
@@ -15,6 +16,9 @@ func take_hit(direction: int, _finisher: bool = false) -> void:
 	impact.emit(global_position + Vector2(0,-73), direction)
 
 func _draw() -> void:
+	if portrait:
+		draw_texture_rect(portrait, Rect2(-34,-93,68,95),false)
+		return
 	var ink := Color("211923")
 	var brass := Color("eab666")
 	var wood := Color("915036")

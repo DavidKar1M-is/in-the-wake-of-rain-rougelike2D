@@ -26,11 +26,11 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.2bba Fix 0.1** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
+**Playable prototype · 0.1.3** &nbsp; / &nbsp; Starting area — **The rainy street**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
-3. Open the project and press <kbd>F5</kbd>. Neil starts by the waterfall. Practice on the wooden target before climbing the steps.
+3. Open the project and press <kbd>F5</kbd>. Neil starts at the house. Head right, jump up the steps and cross the gap. Practice on the wooden dummy, then walk into the glowing arch to enter the Moonlit Canal.
 
 ## Controls
 
@@ -48,7 +48,7 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 | Climb a ladder | <kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd> |
 | Catch a ledge | Hold toward the wall while falling. Press <kbd>Space</kbd> to climb or <kbd>Ctrl</kbd> to drop. Hold away and press <kbd>Space</kbd> to jump off. Release direction beside a wall to slide down. |
 | Pause or resume | <kbd>P</kbd> |
-| Return to the falls | <kbd>R</kbd> keeps current HP and patrols. After death, press it after 0.8 seconds to respawn early. |
+| Return to the start of the current area | <kbd>R</kbd> keeps current HP and patrols. After death, press it after 0.8 seconds to respawn early. |
 
 Neil starts with **5 HP**. Regular guards have **3 HP**. They can cross gaps and turn during a swing. Break line of sight to lose a patrol.
 
@@ -68,6 +68,10 @@ Falling into the water costs **1 HP**, even during a roll. You return to your la
 ## Updates
 
 <!-- Add one English paragraph per game version here, newest first. -->
+
+### 0.1.3 · From the doorstep to the canal
+
+Neil now steps out onto a rain-soaked street in a long teal coat and an ivory scarf. Jump the stone steps, clear the gap and test your sword on the wooden dummy. Walk through the blue portal to reach the Moonlit Canal with your remaining HP. Each of the three rolls now has 20 poses, with a gradual chin tuck and separate arm and leg movements. The dodge still lasts a third of a second.
 
 ### 0.1.2bba Fix 0.1 · Three ways to roll
 
@@ -107,7 +111,9 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 <summary><strong>Scenes, animation and tuning</strong></summary>
 
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
-- [Neil’s animations](player/neil.tres) contain 25 clips, including three rolls, a crouch walk, a parry and two recovery sequences. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
+- Open [Neil’s rig](player/rig/neil_rig.tscn) to edit the 19 painted pieces in [art/neil_parts](art/neil_parts). Each joint rotates around its parent. Near and far describe the two sides as seen by the camera. Keep the node names when swapping textures and adjust the sprite offset to place the joint. The sword follows the near hand. [Pose code](player/rig/neil_rig.gd) drives the limbs and [roll curves](player/rig/roll.gd) set the 20 poses at 60 physics ticks per second.
+- The hidden [original sprite](player/neil.tres) controls action timing and foot contacts. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
+- [The street](world/approach.tscn) has separate house and city layers, five collision surfaces and a one-way portal. The six light masks come from the blue Pixramen Valley portal. Tune scroll speed on the stage and the crossing threshold on the portal. A fall costs one HP and returns Neil to the last safe landing. The canal becomes the current area after the crossing.
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range, chase distance, stagger duration and ladder speed ratio in the Inspector.
 - [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`. Tune the moon position, radius, halo, cloud speeds, background blur and each landmark’s horizontal travel on [Panorama](world/panorama.gd) and adjust the rough surface on [Stone](world/stone.gd).
 - [Terraces](world/terraces.tscn) contains an editable `TileMapLayer` with collision shapes. **Running [the terrain builder](world/build.gd) overwrites manual edits to this scene.**
@@ -126,9 +132,10 @@ godot --headless --fixed-fps 60 --script tests/movement.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 godot --headless --fixed-fps 60 --script tests/canal_update.gd
 godot --headless --fixed-fps 60 --script tests/fixes.gd
+godot --headless --fixed-fps 60 --script tests/approach.gd
 ```
 
-The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence. The fixes test checks all three eight-frame rolls in both directions, travel distance, invulnerability, the mountain skyline, cloud motion, pause and moon occlusion.
+The street test checks the new poses, jumps, training dummy, checkpoint and HP transfer. The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence. The fixes test checks the original timing tracks for all three rolls in both directions, travel distance, invulnerability, the mountain skyline, cloud motion, pause and moon occlusion.
 
 </details>
 
@@ -136,7 +143,7 @@ The movement test crosses all 23 terrain changes in both directions and checks c
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.2bba Fix 0.1 (ZIP, 67.5 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2bba-fix.0.1/In-the-Wake-of-Rain-0.1.2bba-fix.0.1-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.3 (ZIP)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.3/In-the-Wake-of-Rain-0.1.3-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
@@ -145,6 +152,6 @@ Try several rolls in both directions. The same animation can appear twice in a r
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-`6bb6cc1952542bcf643a10995f0c0036ccc28eafe7bdf1a787c0fe3a2bff0d7e`
+[Download the checksum](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.3/In-the-Wake-of-Rain-0.1.3-Windows-x64.zip.sha256) and compare it with the SHA-256 hash of the ZIP.
 
 </details>

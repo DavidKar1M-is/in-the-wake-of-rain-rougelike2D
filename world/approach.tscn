@@ -1,0 +1,231 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/approach.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="hero"]
+[ext_resource type="PackedScene" path="res://world/dummy.tscn" id="dummy_scene"]
+[ext_resource type="Script" path="res://world/portal.gd" id="gate"]
+[ext_resource type="Script" path="res://world/rain.gd" id="rain"]
+[ext_resource type="Script" path="res://combat/health.gd" id="hp"]
+[ext_resource type="Script" path="res://world/pause.gd" id="pause"]
+[ext_resource type="Script" path="res://world/death_card.gd" id="death"]
+[ext_resource type="Shader" path="res://world/approach.gdshader" id="sky"]
+[ext_resource type="Shader" path="res://world/portal.gdshader" id="vortex"]
+[ext_resource type="Shader" path="res://world/stream.gdshader" id="surface"]
+[ext_resource type="Texture2D" path="res://art/approach/paving.png" id="paving"]
+[ext_resource type="Texture2D" path="res://art/approach/curb.png" id="curb"]
+[ext_resource type="Texture2D" path="res://art/approach/step.png" id="step"]
+[ext_resource type="Texture2D" path="res://art/approach/pier.png" id="pier"]
+[ext_resource type="Texture2D" path="res://art/approach/landing.png" id="landing"]
+[ext_resource type="Texture2D" path="res://art/approach/portal.png" id="portal"]
+[ext_resource type="Texture2D" path="res://art/approach/pulse.png" id="pulse"]
+[ext_resource type="Texture2D" path="res://art/approach/dummy.png" id="dummy"]
+[ext_resource type="Texture2D" path="res://art/approach/house.png" id="house"]
+[ext_resource type="Texture2D" path="res://art/approach/citadel.png" id="citadel"]
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("surface")
+
+
+[sub_resource type="ShaderMaterial" id="energy"]
+shader = ExtResource("vortex")
+shader_parameter/pulse = ExtResource("pulse")
+
+[sub_resource type="ShaderMaterial" id="street"]
+shader = ExtResource("sky")
+shader_parameter/lamp = Vector2(0.517,0.595)
+
+[sub_resource type="ShaderMaterial" id="arch"]
+shader = ExtResource("sky")
+shader_parameter/arch = true
+shader_parameter/lamp = Vector2(0.112,0.375)
+
+[sub_resource type="RectangleShape2D" id="block0"]
+size = Vector2(968,250)
+
+[sub_resource type="RectangleShape2D" id="block1"]
+size = Vector2(21,250)
+
+[sub_resource type="RectangleShape2D" id="block2"]
+size = Vector2(93,250)
+
+[sub_resource type="RectangleShape2D" id="block3"]
+size = Vector2(202,250)
+
+[sub_resource type="RectangleShape2D" id="block4"]
+size = Vector2(524,250)
+
+[node name="Approach" type="Node2D"]
+script = ExtResource("stage")
+
+[node name="Sky" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="Panorama" type="Node2D" parent="Sky"]
+position = Vector2(0,-130)
+scale = Vector2(1.46,1.46)
+
+[node name="House" type="Sprite2D" parent="Sky/Panorama"]
+centered = false
+texture = ExtResource("house")
+scale = Vector2(0.63,0.63)
+material = SubResource("street")
+
+[node name="Citadel" type="Sprite2D" parent="Sky/Panorama"]
+centered = false
+texture = ExtResource("citadel")
+position = Vector2(664,0)
+scale = Vector2(0.65,0.65)
+material = SubResource("arch")
+
+[node name="Terraces" type="StaticBody2D" parent="."]
+
+[node name="Block0" type="CollisionShape2D" parent="Terraces"]
+position = Vector2(484,525)
+shape = SubResource("block0")
+
+[node name="Block1" type="CollisionShape2D" parent="Terraces"]
+position = Vector2(978.5,517)
+shape = SubResource("block1")
+
+[node name="Block2" type="CollisionShape2D" parent="Terraces"]
+position = Vector2(1035.5,505)
+shape = SubResource("block2")
+
+[node name="Block3" type="CollisionShape2D" parent="Terraces"]
+position = Vector2(1183,469)
+shape = SubResource("block3")
+
+[node name="Block4" type="CollisionShape2D" parent="Terraces"]
+position = Vector2(1638,525)
+shape = SubResource("block4")
+
+[node name="Stones" type="Node2D" parent="."]
+
+[node name="Stone0" type="Sprite2D" parent="Stones"]
+texture = ExtResource("paving")
+position = Vector2(0,397)
+scale = Vector2(0.47834645669291337,0.55)
+centered = false
+flip_h = false
+
+[node name="Stone1" type="Sprite2D" parent="Stones"]
+texture = ExtResource("paving")
+position = Vector2(242,397)
+scale = Vector2(0.47834645669291337,0.55)
+centered = false
+flip_h = true
+
+[node name="Stone2" type="Sprite2D" parent="Stones"]
+texture = ExtResource("paving")
+position = Vector2(484,397)
+scale = Vector2(0.47834645669291337,0.55)
+centered = false
+flip_h = false
+
+[node name="Stone3" type="Sprite2D" parent="Stones"]
+texture = ExtResource("paving")
+position = Vector2(726,397)
+scale = Vector2(0.47834645669291337,0.55)
+centered = false
+flip_h = true
+
+[node name="Stone4" type="Sprite2D" parent="Stones"]
+texture = ExtResource("curb")
+position = Vector2(968,390)
+scale = Vector2(0.55,0.55)
+centered = false
+flip_h = false
+
+[node name="Stone5" type="Sprite2D" parent="Stones"]
+texture = ExtResource("step")
+position = Vector2(989,378)
+scale = Vector2(0.534,0.55)
+centered = false
+flip_h = false
+
+[node name="Stone6" type="Sprite2D" parent="Stones"]
+texture = ExtResource("pier")
+position = Vector2(1082,341)
+scale = Vector2(0.533,0.55)
+centered = false
+flip_h = false
+
+[node name="Stone7" type="Sprite2D" parent="Stones"]
+texture = ExtResource("landing")
+position = Vector2(1376,398)
+scale = Vector2(0.548,0.55)
+centered = false
+flip_h = false
+
+[node name="Stone8" type="Sprite2D" parent="Stones"]
+texture = ExtResource("paving")
+position = Vector2(1588,397)
+scale = Vector2(0.616,0.55)
+centered = false
+flip_h = true
+
+[node name="PracticeDummy" parent="." instance=ExtResource("dummy_scene")]
+position = Vector2(1512,400)
+portrait = ExtResource("dummy")
+
+[node name="Portal" type="Node2D" parent="."]
+position = Vector2(1780,400)
+script = ExtResource("gate")
+
+[node name="Arch" type="Sprite2D" parent="Portal"]
+material = SubResource("energy")
+texture_filter = 4
+texture = ExtResource("portal")
+scale = Vector2(0.136,0.136)
+position = Vector2(0,-93)
+
+[node name="Transition" type="CanvasLayer" parent="Portal"]
+layer = 10
+
+[node name="Fade" type="ColorRect" parent="Portal/Transition"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03,0.16,0.19,0)
+
+[node name="Neil" parent="." instance=ExtResource("hero")]
+position = Vector2(611,400)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(438.356,288)
+zoom = Vector2(1.46,1.46)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="Water" type="ColorRect" parent="."]
+z_index = 3
+material = SubResource("water")
+offset_left = 1262.0
+offset_right = 1397.0
+offset_top = 493.0
+offset_bottom = 625.0
+mouse_filter = 2
+
+[node name="Weather" type="CanvasLayer" parent="."]
+
+[node name="Rain" type="Node2D" parent="Weather"]
+script = ExtResource("rain")
+
+[node name="Health" type="Control" parent="Weather"]
+offset_left = 56.0
+offset_top = 46.0
+mouse_filter = 2
+script = ExtResource("hp")
+
+[node name="DeathCard" type="Control" parent="Weather"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("death")
+
+[node name="Pause" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 20
+script = ExtResource("pause")

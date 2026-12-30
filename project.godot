@@ -11,8 +11,8 @@ config_version=5
 [application]
 
 config/name="In the Wake of Rain"
-config/version="0.1.2bba Fix 0.1"
-run/main_scene="res://world/canal.tscn"
+config/version="0.1.3"
+run/main_scene="res://world/approach.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
