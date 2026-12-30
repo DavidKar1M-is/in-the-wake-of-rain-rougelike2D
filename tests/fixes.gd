@@ -33,26 +33,49 @@ func _initialize() -> void:
 	quit(failures)
 
 func check_roll() -> void:
-	var clips := neil.sprite.sprite_frames
-	var replacement := clips.get_frame_texture(&"slide",4) as AtlasTexture
-	check(replacement.atlas.resource_path.ends_with("neil_roll_entry.png"),"forearm landing on frame five")
-	check(clips.get_animation_speed(&"slide")==36,"roll frame rate")
 	var start := neil.position
-	var frames := {}
-	Input.action_press("slide")
-	await ticks(1)
-	Input.action_release("slide")
-	for i in 20:
-		if not neil.action and i==0:
-			await ticks(1)
-		check(neil.action==&"slide","dodge duration")
-		frames[neil.sprite.frame]=true
-		check(absf(neil.velocity.x-560.0)<0.5,"roll speed")
-		if i==19:
-			check(absf(neil.position.x-start.x-560.0/3.0)<1,"roll distance")
+	var clips := neil.sprite.sprite_frames
+	var seen := {}
+	# Reproducible test only. Gameplay leaves the dedicated RNG randomly seeded.
+	neil.roll_rng.seed = 12001
+	var expected := RandomNumberGenerator.new()
+	expected.seed = neil.roll_rng.seed
+	for trial in 24:
+		var direction := 1 if trial%2 == 0 else -1
+		var origin := Vector2(325,570)
+		neil.respawn(origin)
+		neil.face(direction)
+		await ticks(19)
+		var frames := {}
+		Input.action_press("slide")
 		await ticks(1)
-	check(frames.size()==12 and not neil.action,"twelve roll poses in 20 physics ticks")
+		Input.action_release("slide")
+		if not neil.action:
+			await ticks(1)
+		var clip := NeilPlayer.ROLL_CLIPS[expected.randi_range(0,2)]
+		seen[clip + str(direction)] = true
+		check(clips.get_animation_speed(clip)==24,"roll frame rate")
+		for i in 20:
+			check(neil.action==&"slide" and neil.sprite.animation==clip,"one draw per roll")
+			check(neil.sprite.flip_h==(direction<0),"roll direction")
+			var pose := clips.get_frame_texture(clip,neil.sprite.frame) as AtlasTexture
+			if neil.sprite.frame == 3:
+				check(pose.atlas.resource_path.ends_with("roll_tuck.png"),"tucked chin on pose four")
+				check(pose.region.position.x==NeilPlayer.ROLL_CLIPS.find(clip)*724,"correct tuck variant")
+			else:
+				check(pose.atlas.resource_path.ends_with(clip+".png"),"correct roll sheet")
+			frames[neil.sprite.frame]=true
+			check(absf(neil.velocity.x-direction*560.0)<0.5,"roll speed")
+			neil.take_hit(-direction)
+			check(neil.hp==5,"roll immunity")
+			if i==19:
+				check(absf(neil.position.x-origin.x-direction*560.0/3.0)<1,"roll distance")
+			await ticks(1)
+		check(frames.size()==8 and not neil.action,"eight roll poses in 20 physics ticks")
+	print("Roll coverage ",seen.keys())
+	check(seen.size()==6,"all three rolls in both directions")
 	neil.respawn(start)
+	neil.face(1)
 	await ticks(4)
 
 func check_running() -> void:

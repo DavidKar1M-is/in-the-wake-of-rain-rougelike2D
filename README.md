@@ -26,7 +26,7 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.2bba** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
+**Playable prototype · 0.1.2bba Fix 0.1** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
@@ -41,7 +41,7 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 | Jump | <kbd>Space</kbd>. Release early for a short jump. |
 | Sword strike | Left-click on the ground or in midair. Click again during the swing or within 0.22 seconds afterward for a heavy follow-up. |
 | Parry | Face the attacker and right-click. Neil can deflect one sword blow between 0.05 and 0.24 seconds after the click. A successful parry staggers any guard for 2.5 seconds. Each hit deals double damage during that time. |
-| Roll | <kbd>C</kbd> on the ground. You evade attacks until the roll ends. |
+| Roll | <kbd>C</kbd> on the ground. Each press that starts a roll randomly selects a fast, heavy or shoulder roll. All three evade attacks until the roll ends. |
 | Crouch | Hold <kbd>Ctrl</kbd>. Move while crouched to take slow, quiet steps. |
 | Dash | <kbd>V</kbd> |
 | Dash attack | <kbd>V</kbd> + left click, or left-click during a dash |
@@ -68,6 +68,10 @@ Falling into the water costs **1 HP**, even during a roll. You return to your la
 ## Updates
 
 <!-- Add one English paragraph per game version here, newest first. -->
+
+### 0.1.2bba Fix 0.1 · Three ways to roll
+
+Neil now chooses one of three rolls at random each time you dodge. The fast roll has a quick exit, the heavy roll brings him back up on one knee, and the shoulder roll carries him diagonally across his back. Each animation has eight poses. In the fourth, Neil tucks his chin to his chest as he rolls onto his shoulder. All three cover the same distance in a third of a second and keep the original dodge timing.
 
 ### 0.1.2bba · Above the ridge
 
@@ -103,7 +107,7 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 <summary><strong>Scenes, animation and tuning</strong></summary>
 
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
-- [Neil’s animations](player/neil.tres) contain 23 clips, including a crouch walk, a parry and two recovery sequences. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
+- [Neil’s animations](player/neil.tres) contain 25 clips, including three rolls, a crouch walk, a parry and two recovery sequences. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range, chase distance, stagger duration and ladder speed ratio in the Inspector.
 - [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`. Tune the moon position, radius, halo, cloud speeds, background blur and each landmark’s horizontal travel on [Panorama](world/panorama.gd) and adjust the rough surface on [Stone](world/stone.gd).
 - [Terraces](world/terraces.tscn) contains an editable `TileMapLayer` with collision shapes. **Running [the terrain builder](world/build.gd) overwrites manual edits to this scene.**
@@ -124,7 +128,7 @@ godot --headless --fixed-fps 60 --script tests/canal_update.gd
 godot --headless --fixed-fps 60 --script tests/fixes.gd
 ```
 
-The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence. The fixes test checks all 12 roll poses, travel distance, the mountain skyline, cloud motion, pause and moon occlusion.
+The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence. The fixes test checks all three eight-frame rolls in both directions, travel distance, invulnerability, the mountain skyline, cloud motion, pause and moon occlusion.
 
 </details>
 
@@ -132,15 +136,15 @@ The movement test crosses all 23 terrain changes in both directions and checks c
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.2bba (ZIP, 65.1 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2bba/In-the-Wake-of-Rain-0.1.2bba-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.2bba Fix 0.1 (ZIP, 67.5 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2bba-fix.0.1/In-the-Wake-of-Rain-0.1.2bba-fix.0.1-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
-Press C while moving in either direction and watch Neil land on his forearm before rolling onto his back. Stand still to watch the clouds, then walk behind the canopy and check that the moonlight fades from the water. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
+Try several rolls in both directions. The same animation can appear twice in a row. Check that all three cover the same distance on flat ground and protect Neil until the roll ends. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
 
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-`e1d2aac7bff86cb867c6ae546f37b4c4caa459013558d6607617cc20094c5577`
+`6bb6cc1952542bcf643a10995f0c0036ccc28eafe7bdf1a787c0fe3a2bff0d7e`
 
 </details>

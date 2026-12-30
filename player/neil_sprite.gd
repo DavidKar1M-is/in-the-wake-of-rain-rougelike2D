@@ -53,14 +53,24 @@ func _align() -> void:
 	var ratio := 0.36
 	var origin := item.region.position
 	match item.atlas.resource_path.get_file():
-		"neil_roll.png":
-			# Follow the planted foot, forearm, then shoulder as the contact moves.
-			sole_x = [-20,-17,-39,-32,-8,9,2,-9,28,-16,-26,-26][frame]
-			ratio = 0.327
-		"neil_roll_entry.png":
-			pivot = 955
+		# Ground contact passes from boot to forearm to shoulder and back to boot.
+		"roll_tuck.png":
+			# Each fourth pose shares this sheet at higher resolution.
+			pivot = 650
 			sole_x = 12
-			ratio = 0.093
+			ratio = 0.151
+		"roll_fast.png":
+			pivot = 450
+			sole_x = [-24, 9, -54, 14, 0, -6, -10, -23][frame]
+			ratio = 0.289
+		"roll_heavy.png":
+			pivot = 450
+			sole_x = [-34, 9, 18, 6, 4, -3, -6, -28][frame]
+			ratio = 0.294
+		"roll_shoulder.png":
+			pivot = 450
+			sole_x = [-24, 4, 26, -4, 4, -8, 3, -27][frame]
+			ratio = 0.281
 		"neil_blade.png":
 			var index := roundi(origin.x / 444) + (4 if origin.y > 0 else 0)
 			pivot = BLADE_PIVOTS[index]

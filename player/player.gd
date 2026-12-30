@@ -1,6 +1,9 @@
 extends "res://combat/fighter.gd"
 class_name NeilPlayer
 
+const ROLL_CLIPS: Array[StringName] = [&"roll_fast", &"roll_heavy", &"roll_shoulder"]
+var roll_rng := RandomNumberGenerator.new()
+
 @export var speed := 420.0
 @export var walk_speed := 245.0
 @export var acceleration := 3100.0
@@ -56,17 +59,21 @@ func _action(next: StringName) -> void:
 	if next:
 		sprite.speed_scale = 1
 		sprite.stop()
-		sprite.play(next)
+		# Draw once per accepted dodge. Physics and immunity still share the slide action.
+		var clip := next
+		if next == &"slide":
+			clip = ROLL_CLIPS[roll_rng.randi_range(0, ROLL_CLIPS.size() - 1)]
+		sprite.play(clip)
 		sprite.pause()
 	body.shape.size.y = 52 if next in [&"slide",&"crouch"] else 102
 	body.position.y = -body.shape.size.y / 2
 
 func _pose(delta: float) -> bool:
 	var frames := sprite.sprite_frames
-	var f := int(elapsed * frames.get_animation_speed(action) + 0.0001)
+	var f := int(elapsed * frames.get_animation_speed(sprite.animation) + 0.0001)
 	if action == &"attack":
 		f += combo.first_frame()
-	var count := frames.get_frame_count(action)
+	var count := frames.get_frame_count(sprite.animation)
 	sprite.frame = mini(count - 1, f)
 	elapsed += delta
 	return f >= count
@@ -133,7 +140,7 @@ func _step(delta: float) -> void:
 	# End movement and invulnerability on the same tick, before processing input.
 	if action in [&"slide",&"dash",&"dash_attack"]:
 		var frames := sprite.sprite_frames
-		if elapsed * frames.get_animation_speed(action) + 0.0001 >= frames.get_frame_count(action):
+		if elapsed * frames.get_animation_speed(sprite.animation) + 0.0001 >= frames.get_frame_count(sprite.animation):
 			velocity.x = clampf(velocity.x,-speed,speed)
 			_action(&"")
 	sprite.modulate.a = 0.55 if immunity > 0 and int(immunity*15)%2 else 1.0
