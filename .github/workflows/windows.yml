@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   playtest:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: write
@@ -51,7 +51,7 @@ jobs:
           mkdir -p "$out" "$templates"
           curl -fLsS --retry 3 https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.tpz"
           echo "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78  $RUNNER_TEMP/templates.tpz" | sha256sum -c
-          unzip -qj "$RUNNER_TEMP/templates.tpz" 'templates/windows*' 'templates/version.txt' -d "$templates"
+          unzip -qj "$RUNNER_TEMP/templates.tpz" 'templates/windows*' -d "$templates"
           godot --headless --export-release Windows "$out/InTheWakeOfRain.exe" 2>&1 | tee "$RUNNER_TEMP/export.log"
           if grep -E '^(SCRIPT )?ERROR:' "$RUNNER_TEMP/export.log"; then exit 1; fi
           cd "$out"
@@ -70,7 +70,7 @@ jobs:
           cd "$RUNNER_TEMP/windows"
           file="In-the-Wake-of-Rain-$VERSION-Windows-x64.zip"
           notes=$(awk '/^### / { getline; getline; print; exit }' "$GITHUB_WORKSPACE/README.md")
-          gh release create "$GITHUB_REF_NAME" "$file" "$file.sha256" --verify-tag --repo "$GITHUB_REPOSITORY" \
+          gh release create "$GITHUB_REF_NAME" "$file" "$file.sha256" --verify-tag --latest --repo "$GITHUB_REPOSITORY" \
             --title "In the Wake of Rain $VERSION · Windows playtest" \
             --notes "$notes
 

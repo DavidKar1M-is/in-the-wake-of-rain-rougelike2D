@@ -29,6 +29,10 @@ func _initialize() -> void:
 		for i in count:
 			rig.pose(clip,i)
 			check(rig.head.global_position.is_finite(),str(clip)+" valid pose")
+			if clip in NeilPlayer.ROLL_CLIPS:
+				for cloth: Sprite2D in [rig.coat,rig.lining,rig.scarf]:
+					var hem := cloth.offset+Vector2(0,cloth.texture.get_height())
+					check(rig.point(cloth,hem).y<3.0, "%s frame %d fabric above ground"%[clip,i])
 	hero.roll_rng.seed = 5
 	for i in 3:
 		hero.respawn(Vector2(606,400))

@@ -3,6 +3,10 @@ extends Node2D
 
 @export_range(0.0, 8.0) var scarf_swing := 4.5
 @export_range(0.0, 4.0) var breath_height := 1.8
+@export_group("Standalone roll preview")
+@export_enum("roll_fast","roll_heavy","roll_shoulder") var preview_clip: String = "roll_fast"
+@export_range(0,19,1) var preview_frame := 0
+@export_range(0,60,1) var preview_fps := 12
 @onready var hips: Sprite2D = $Pelvis
 @onready var chest: Sprite2D = $Pelvis/Torso
 @onready var head: Sprite2D = $Pelvis/Torso/Head
@@ -31,8 +35,21 @@ func _ready() -> void:
 	for part: Node in find_children("*","Sprite2D",true,false):
 		var piece := part as Sprite2D
 		rest[piece] = piece.transform
+	if get_tree().current_scene == self:
+		var view := get_viewport_rect().size
+		position = Vector2(view.x*0.5, view.y*0.82)
+		scale = Vector2.ONE*view.y/320.0
+		queue_redraw()
+
+func _draw() -> void:
+	if get_tree().current_scene == self:
+		draw_line(Vector2(-225,0),Vector2(225,0),Color("94bdc6"),1.0,true)
 
 func _physics_process(delta: float) -> void:
+	if get_tree().current_scene == self:
+		time += delta
+		pose(preview_clip,(preview_frame+floori(time*preview_fps))%20)
+		return
 	if not player or not player.is_physics_processing():
 		return
 	var clock := player.sprite

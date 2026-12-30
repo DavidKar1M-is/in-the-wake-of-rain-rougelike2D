@@ -26,7 +26,7 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.3** &nbsp; / &nbsp; Starting area — **The rainy street**
+**Playable prototype · 0.1.4** &nbsp; / &nbsp; Starting area — **The rainy street**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
@@ -68,6 +68,10 @@ Falling into the water costs **1 HP**, even during a roll. You return to your la
 ## Updates
 
 <!-- Add one English paragraph per game version here, newest first. -->
+
+### 0.1.4 · Cloth in motion
+
+Neil’s coat and scarf now fold close to his body when his back meets the stones. Both pieces trail behind him as he regains his footing. All three rolls retain their original speed and reach.
 
 ### 0.1.3 · From the doorstep to the canal
 
@@ -112,6 +116,7 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
 - Open [Neil’s rig](player/rig/neil_rig.tscn) to edit the 19 painted pieces in [art/neil_parts](art/neil_parts). Each joint rotates around its parent. Near and far describe the two sides as seen by the camera. Keep the node names when swapping textures and adjust the sprite offset to place the joint. The sword follows the near hand. [Pose code](player/rig/neil_rig.gd) drives the limbs and [roll curves](player/rig/roll.gd) set the 20 poses at 60 physics ticks per second.
+- To review a roll, open the rig scene and press <kbd>F6</kbd>. Choose the clip and playback speed in the Inspector under **Standalone roll preview**. Set the speed to zero to inspect a single frame from 0 to 19. Preview settings only apply when running the rig scene by itself.
 - The hidden [original sprite](player/neil.tres) controls action timing and foot contacts. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
 - [The street](world/approach.tscn) has separate house and city layers, five collision surfaces and a one-way portal. The six light masks come from the blue Pixramen Valley portal. Tune scroll speed on the stage and the crossing threshold on the portal. A fall costs one HP and returns Neil to the last safe landing. The canal becomes the current area after the crossing.
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range, chase distance, stagger duration and ladder speed ratio in the Inspector.
@@ -143,7 +148,7 @@ The street test checks the new poses, jumps, training dummy, checkpoint and HP t
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.3 (ZIP)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.3/In-the-Wake-of-Rain-0.1.3-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.4 (ZIP)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.4/In-the-Wake-of-Rain-0.1.4-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
@@ -152,6 +157,6 @@ Try several rolls in both directions. The same animation can appear twice in a r
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-[Download the checksum](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.3/In-the-Wake-of-Rain-0.1.3-Windows-x64.zip.sha256) and compare it with the SHA-256 hash of the ZIP.
+[Download the checksum](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.4/In-the-Wake-of-Rain-0.1.4-Windows-x64.zip.sha256) and compare it with the SHA-256 hash of the ZIP.
 
 </details>

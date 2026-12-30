@@ -36,5 +36,19 @@ static func apply(rig: NeilRig, clip: StringName, index: int) -> void:
 	rig.scarf.rotation_degrees = -34*tuck + 14*land
 	rig.scarf.scale.x = 1.0 - 0.50*tuck
 	rig.ground(true)
+	# Keep loose cloth trailing behind the back when the hips touch down.
+	var contact := smoothstep(8.0,12.0,t) * (1.0-smoothstep(14.0,17.0,t))
+	rig.coat.rotation_degrees += 83*contact
+	rig.lining.rotation_degrees += 110*contact
+	rig.scarf.rotation_degrees += 74*contact
+	rig.scarf.scale.x *= 1.0 - 0.30*contact
+	for cloth: Sprite2D in [rig.coat,rig.lining,rig.scarf]:
+		var anchor := rig.point(cloth)
+		var hem := 0.0
+		for corner: Vector2 in [cloth.offset,cloth.offset+Vector2(0,cloth.texture.get_height()),
+				cloth.offset+cloth.texture.get_size(),cloth.offset+Vector2(cloth.texture.get_width(),0)]:
+			hem = maxf(hem,rig.point(cloth,corner).y-anchor.y)
+		if hem>0.0 and anchor.y+hem>2.0:
+			cloth.scale *= clampf((2.0-anchor.y)/hem,0.07,1.0)
 	# Centre the compact pose on the movement collider as contact shifts to the back.
 	rig.hips.position.x -= (Vector2(19, -19).rotated(rig.hips.rotation)).x * tuck
