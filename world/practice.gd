@@ -17,7 +17,7 @@ func _draw() -> void:
 	key.bg_color = Color("eed09b")
 	key.set_corner_radius_all(4)
 	var labels := [["A / D","Ходьба"],["Shift","Бег"],["Пробел","Прыжок"],["Ctrl","Присесть"],["W / S","Лестница"],
-		["C","Перекат"],["V","Рывок"],["ПКМ","Удар"],["ПКМ × 2","Комбо"],["V + ПКМ","Удар в рывке"]]
+		["C","Перекат"],["V","Рывок"],["ЛКМ","Удар / комбо"],["ПКМ","Парирование"],["V + ЛКМ","Удар в рывке"]]
 	var font := ThemeDB.fallback_font
 	for i in labels.size():
 		var entry: Array = labels[i]

@@ -11,6 +11,14 @@ class_name NeilPlayer
 @export var jump_buffer := 0.14
 @export var slide_speed := 560.0
 @export var dash_speed := 670.0
+@export_range(0.0, 0.2, 0.01) var parry_start := 0.05
+@export_range(0.1, 0.35, 0.01) var parry_end := 0.24
+@export var sneak_speed := 65.0
+var deflected := false
+var heavy_stagger := false
+var death_cause: StringName = &"sword"
+var sneak_phase := 0.0
+var travel_limit := INF
 
 @onready var body: CollisionShape2D = $Body
 @onready var combo: NeilCombo = $Combo
@@ -54,6 +62,13 @@ func _pose(delta: float) -> bool:
 	return f >= count
 
 func _physics_process(delta: float) -> void:
+	_step(delta)
+	if is_finite(travel_limit):
+		position.x = clampf(position.x, 20, travel_limit - 20)
+		if (position.x <= 20 and velocity.x < 0) or (position.x >= travel_limit - 20 and velocity.x > 0):
+			velocity.x = 0
+
+func _step(delta: float) -> void:
 	tick_status(delta)
 	dodge_cd = maxf(0,dodge_cd-delta)
 	dash_cd = maxf(0,dash_cd-delta)
@@ -74,6 +89,18 @@ func _physics_process(delta: float) -> void:
 		recover_motion(delta)
 		return
 	if action == &"hurt":
+		if heavy_stagger:
+			if not is_on_floor():
+				recover_motion(delta)
+				return
+			_action(&"get_up")
+			heavy_stagger = false
+		else:
+			_action(&"")
+	if action in [&"parry", &"recovery", &"get_up"]:
+		if not _pose(delta):
+			recover_motion(delta)
+			return
 		_action(&"")
 	combo.tick(delta)
 	var attack_pressed := Input.is_action_just_pressed("attack")
@@ -87,6 +114,10 @@ func _physics_process(delta: float) -> void:
 				hitbox = Rect2()
 				face(Input.get_axis("left","right"))
 			else:
+				if combo.second:
+					_action(&"recovery")
+					recover_motion(delta)
+					return
 				_action(&"")
 				attack_pressed = false
 	# End movement and invulnerability on the same tick, before processing input.
@@ -121,7 +152,10 @@ func _physics_process(delta: float) -> void:
 			return
 	if not action or action == &"crouch":
 		face(axis)
-		if Input.is_action_just_pressed("slide") and is_on_floor() and dodge_cd <= 0:
+		if Input.is_action_just_pressed("parry"):
+			deflected = false
+			_action(&"parry")
+		elif Input.is_action_just_pressed("slide") and is_on_floor() and dodge_cd <= 0:
 			_action(&"slide")
 			dodge_cd = 0.60
 			immunity = 0
@@ -137,7 +171,7 @@ func _physics_process(delta: float) -> void:
 		_action(&"dash_attack")
 	var pace := speed if Input.is_action_pressed("run") else walk_speed
 	if action == &"crouch":
-		pace = 65
+		pace = sneak_speed
 	velocity.x = move_toward(velocity.x,axis*pace,(acceleration if axis else braking)*delta)
 	if action == &"slide":
 		velocity.x = slide_speed*facing
@@ -175,10 +209,16 @@ func _limit_windup(delta: float) -> void:
 
 func _animate_action(delta: float) -> void:
 	if action == &"crouch":
-		_pose(delta)
-		sprite.frame = mini(4,sprite.frame)
-		if elapsed > 0.35:
-			elapsed = 0.14
+		if elapsed >= 0.1 and is_on_floor() and absf(velocity.x) > 6:
+			var frames := sprite.sprite_frames
+			sneak_phase = fmod(sneak_phase + absf(velocity.x) * delta / sneak_speed * frames.get_animation_speed(&"sneak"), 8.0)
+			sprite.animation = &"sneak"
+			sprite.frame = int(sneak_phase)
+		else:
+			sneak_phase = 0.0
+			sprite.animation = &"crouch"
+			sprite.frame = mini(int(elapsed * 20), 2)
+		elapsed += delta
 		return
 	_pose(delta)
 	if action == &"attack":
@@ -245,15 +285,30 @@ func _input(event: InputEvent) -> void:
 	if action == &"attack" and event.is_action_pressed("attack"):
 		combo.queue_next()
 
-func take_hit(direction: int, finisher: bool = false) -> void:
+func try_parry(direction: int) -> bool:
+	if action != &"parry" or deflected or facing == direction or hp == 0:
+		return false
+	if elapsed < parry_start or elapsed > parry_end:
+		return false
+	deflected = true
+	impact.emit(global_position + Vector2(30 * facing, -82), facing)
+	return true
+
+func take_hit(direction: int, finisher: bool = false, source: StringName = &"sword") -> void:
 	if hp == 0 or immunity > 0 or action in [&"slide",&"drown"]:
 		return
+	if source == &"sword" and try_parry(direction):
+		return
+	death_cause = &"backstab" if source == &"sword" and facing == direction else source
+	heavy_stagger = finisher
 	super.take_hit(direction,finisher)
 	_action(&"death" if hp == 0 else &"hurt")
 
 func submerge(level: float) -> void:
 	if action == &"drown" or hp == 0:
 		return
+	death_cause = &"water"
+	heavy_stagger = false
 	water_y = level
 	hp -= 1
 	stun = 0
@@ -266,6 +321,10 @@ func submerge(level: float) -> void:
 
 func respawn(point: Vector2) -> void:
 	_action(&"")
+	heavy_stagger = false
+	deflected = false
+	combo.recovery = 0.0
+	sneak_phase = 0.0
 	global_position = point
 	velocity = Vector2.ZERO
 	grace = 0

@@ -7,6 +7,20 @@ func check(ok: bool, label: String) -> void:
 		push_error(label)
 		errors += 1
 
+func on_surface(landing: Vector3i) -> bool:
+	if not player.is_on_floor():
+		return false
+	var base := landing.y * 96.0
+	var highest := base
+	var space := player.get_world_2d().direct_space_state
+	# The rectangle rests on the highest point below its full 36 px footprint.
+	for dx in range(-18, 19, 2):
+		var from := Vector2(player.position.x + dx, base - 10.0)
+		var hit := space.intersect_ray(PhysicsRayQueryParameters2D.create(from, from + Vector2.DOWN * 12, 1))
+		if not hit.is_empty():
+			highest = minf(highest, hit.position.y)
+	return absf(player.position.y - highest) < 1.0
+
 func ticks(count: int) -> void:
 	for i in count:
 		await physics_frame
@@ -57,7 +71,7 @@ func _initialize() -> void:
 				if (player.position.x-(dest.x+dest.z)*48)*direction>0:
 					Input.action_release(action)
 				await ticks(1)
-			check(player.is_on_floor() and absf(player.position.y-dest.y*96)<1 and
+			check(on_surface(dest) and
 				player.position.x > dest.x*96 and player.position.x < dest.z*96,
 				"jump from %s to %s landed %s" % [s,dest,player.position])
 			Input.action_release(action)
@@ -117,7 +131,7 @@ func _initialize() -> void:
 	player.respawn(Vector2(2960,622))
 	await ticks(25)
 	check(player.hp==0 and player.sprite.animation==&"drown" and player.sprite.frame>0,"drowning death")
-	await ticks(76)
+	await ticks(195)
 	check(current_scene.get_node("Neil").hp==5,"water death reset")
 	print("Movement failures: ",errors)
 	quit(errors)

@@ -2,17 +2,19 @@ extends Node2D
 
 @onready var player: NeilPlayer = $Neil
 @onready var camera: Camera2D = $Camera2D
-@onready var panorama: Sprite2D = $Sky/Panorama
+@onready var panorama: CanalPanorama = $Sky/Panorama
 @onready var start: Vector2 = player.position
 @onready var checkpoint := start
 @onready var width: float = $Terraces.get_used_rect().end.x * 96
 
+@export_range(3.3, 6.0, 0.1) var death_duration := 3.35
 @export var finisher_shake_duration := 0.3
 var shake_remaining := 0.0
 var shake := 0.0
 var freeze := 0.0
 
 func _ready() -> void:
+	player.travel_limit = width
 	player.finishing_blow.connect(_heavy_impact)
 	$PracticeDummy.impact.connect(_impact)
 	for fighter in get_tree().get_nodes_in_group("guards") + [player]:
@@ -23,15 +25,17 @@ func _physics_process(delta: float) -> void:
 		freeze -= delta
 		if freeze <= 0:
 			_set_frozen(false)
-	if player.hp == 0 and player.death_time >= 1.5:
-		get_tree().reload_current_scene()
-		return
-	player.position.x = clampf(player.position.x, 20, width - 20)
 	var restart := Input.is_action_just_pressed("restart")
-	if restart:
-		get_tree().reload_current_scene()
-		return
 	if player.hp == 0:
+		if player.death_time >= death_duration or (restart and player.death_time >= 0.8):
+			set_physics_process(false)
+			get_tree().reload_current_scene()
+		return
+	if restart:
+		checkpoint = start
+		player.respawn(start)
+		camera.position = _target()
+		camera.reset_smoothing()
 		return
 	if player.action == &"drown":
 		if player.elapsed >= 0.83:
@@ -44,7 +48,7 @@ func _physics_process(delta: float) -> void:
 		player.submerge($Water.position.y)
 		_splash()
 	elif player.is_on_floor():
-		var cell: Vector2i = $Terraces.local_to_map(player.position + Vector2.DOWN * 4)
+		var cell: Vector2i = $Terraces.local_to_map(player.position + Vector2.DOWN * 12)
 		if $Terraces.get_cell_source_id(cell) != -1:
 			checkpoint = $Terraces.map_to_local(cell) - Vector2(0,48)
 	camera.position = _target()
@@ -79,15 +83,19 @@ func _process(delta: float) -> void:
 	if shake_remaining > 0:
 		shake = maxf(shake,5.0*shake_remaining/maxf(finisher_shake_duration,0.001))
 	camera.offset = Vector2.from_angle(randf() * TAU) * shake
-	panorama.position.y = 360 - camera.get_screen_center_position().y - 155
-	var progress := (camera.get_screen_center_position().x - 640) / (width - 1280)
-	panorama.position.x = -(panorama.texture.get_width() * 5 * panorama.scale.x - 1280) * clampf(progress, 0, 1)
+	panorama.follow(camera.get_screen_center_position() - camera.offset, width)
 
 
 func _set_frozen(active: bool) -> void:
 	for fighter in get_tree().get_nodes_in_group("guards") + [player]:
 		fighter.set_physics_process(not active)
-		fighter.sprite.speed_scale = 0 if active else 1
+		if active:
+			if fighter.sprite.speed_scale == 0:
+				continue
+			fighter.sprite.set_meta("previous_speed", fighter.sprite.speed_scale)
+			fighter.sprite.speed_scale = 0
+		else:
+			fighter.sprite.speed_scale = fighter.sprite.get_meta("previous_speed", 1.0)
 
 func _heavy_impact() -> void:
 	shake_remaining = finisher_shake_duration

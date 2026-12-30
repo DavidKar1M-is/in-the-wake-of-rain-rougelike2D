@@ -89,10 +89,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	position.x = maxf(practice_boundary+26,position.x)
 	if position.y > 620 and mode != Mode.DEAD:
-		global_position = home
-		jumping = false
-		velocity = Vector2.ZERO
-		mode = Mode.PATROL
+		hp = 0
+		mode = Mode.DEAD
+		died.emit()
+		queue_free()
 
 func _attack(delta: float, offset: Vector2) -> void:
 	# Armored guards branch into a separate finishing animation after strike two.
@@ -147,7 +147,7 @@ func _walk(target_x: float, pace: float) -> void:
 	face(direction)
 	var next := floori((position.x + direction*38)/96)
 	var floor_y := _surface(next)
-	if not is_equal_approx(roundf(position.y),floor_y):
+	if absf(position.y-floor_y) > 9.0:
 		if mode == Mode.PATROL:
 			patrol_dir = -direction
 			return
@@ -157,7 +157,7 @@ func _walk(target_x: float, pace: float) -> void:
 				break
 			next += direction
 			floor_y = _surface(next)
-		if floor_y == INF or absf(floor_y-roundf(position.y))>192:
+		if floor_y == INF or absf(floor_y-roundf(position.y))>201:
 			sprite.play(&"idle")
 			return
 		landing_x = next*96+48

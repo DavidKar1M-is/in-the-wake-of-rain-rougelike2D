@@ -5,6 +5,8 @@
 [ext_resource type="Script" path="res://player/neil_sprite.gd" id="3"]
 [ext_resource type="Script" path="res://player/combo.gd" id="4"]
 
+[ext_resource type="Script" path="res://player/footsteps.gd" id="5"]
+
 [sub_resource type="RectangleShape2D" id="body"]
 resource_local_to_scene = true
 size = Vector2(36, 102)
@@ -23,7 +25,7 @@ shape = SubResource("body")
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -57.6)
 scale = Vector2(0.36, 0.36)
-texture_filter = 4
+texture_filter = 2
 script = ExtResource("3")
 sprite_frames = ExtResource("2")
 animation = &"idle"
@@ -31,3 +33,7 @@ autoplay = "idle"
 
 [node name="Combo" type="Node" parent="."]
 script = ExtResource("4")
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+script = ExtResource("5")
+max_polyphony = 3

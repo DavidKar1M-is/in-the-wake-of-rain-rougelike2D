@@ -26,7 +26,7 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.2aaa** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
+**Playable prototype · 0.1.2aab** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
@@ -39,20 +39,21 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 | Walk | <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> |
 | Run | Hold <kbd>Shift</kbd> while moving |
 | Jump | <kbd>Space</kbd>. Release early for a short jump. |
-| Sword strike | Right click once for one swing, on the ground or in midair. Click again during the swing or within 0.22 seconds afterward to follow up. |
+| Sword strike | Left-click on the ground or in midair. Click again during the swing or within 0.22 seconds afterward for a heavy follow-up. |
+| Parry | Face the attacker and right-click. Neil can deflect one sword blow between 0.05 and 0.24 seconds after the click. Regular guards stagger. Armored guards keep attacking. |
 | Roll | <kbd>C</kbd> on the ground. You evade attacks until the roll ends. |
-| Crouch | Hold <kbd>Ctrl</kbd> |
+| Crouch | Hold <kbd>Ctrl</kbd>. Move while crouched to take slow, quiet steps. |
 | Dash | <kbd>V</kbd> |
-| Dash attack | <kbd>V</kbd> + right click, or right click during a dash |
+| Dash attack | <kbd>V</kbd> + left click, or left-click during a dash |
 | Climb a ladder | <kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd> |
 | Catch a ledge | Hold toward the wall while falling. Press <kbd>Space</kbd> to climb or <kbd>Ctrl</kbd> to drop. |
-| Restart the level | <kbd>R</kbd> |
+| Return to the falls | <kbd>R</kbd> keeps current HP and patrols. After death, press it after 0.8 seconds to respawn early. |
 
 Neil starts with **5 HP**. Regular guards have **3 HP**. They can cross gaps and turn during a swing. Break line of sight to lose a patrol.
 
 Look for **three gold shields** near the mill and bridge. These guards have **15 HP** and super armor. Your sword still hurts them, but it won’t interrupt their actions. If the third strike connects, it knocks Neil back and shakes the camera for 0.3 seconds.
 
-Falling into the water costs **1 HP**, even during a roll. You return to your last platform unless you lose your final hit point. In that case, Neil sinks and the level restarts.
+Falling into the water costs **1 HP**, even during a roll. You return to your last platform unless you lose your final hit point. When Neil loses his last HP, a message explains his death. Defeated guards return only when Neil respawns.
 
 ## Gallery
 
@@ -66,6 +67,10 @@ Falling into the water costs **1 HP**, even during a roll. You return to your la
 ## Updates
 
 <!-- Add one English paragraph per game version here, newest first. -->
+
+### 0.1.2aab · Steel in the rain
+
+Left-click to swing Neil’s sword with both hands, then click again for a heavy follow-up. Allow a moment to recover, or face an incoming blow and right-click to parry. Listen for the softer steps when you crouch along the uneven stones. The falls, island, glasshouse and old town shift slightly against the mountains as you move, and the water ripples on its own. Defeated guards stay gone until your next life. When you lose your last hit point, a red message on a brushstroke tells you how you died.
 
 ### 0.1.2aaa · The white scarf
 
@@ -89,9 +94,9 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 <summary><strong>Scenes, animation and tuning</strong></summary>
 
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
-- [Neil’s animations](player/neil.tres) contain 17 clips, including a separate drowning sequence. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
+- [Neil’s animations](player/neil.tres) contain 21 clips, including a crouch walk, a parry and two recovery sequences. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range and chase distance in the Inspector.
-- [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`.
+- [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`. Tune each landmark’s horizontal travel on [Panorama](world/panorama.gd) and adjust the rough surface on [Stone](world/stone.gd).
 - [Terraces](world/terraces.tscn) contains an editable `TileMapLayer` with collision shapes. **Running [the terrain builder](world/build.gd) overwrites manual edits to this scene.**
 
 The playable character uses the original painted artwork and new movement poses. The earlier pixel-art experiment and its generator are archived for reference. Animation reference by [Clembod](https://clembod.itch.io/). The reference sprite pack is not included.
@@ -106,9 +111,10 @@ After importing the project, run these commands from the project root with the G
 ```sh
 godot --headless --fixed-fps 60 --script tests/movement.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
+godot --headless --fixed-fps 60 --script tests/canal_update.gd
 ```
 
-The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning.
+The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence.
 
 </details>
 
@@ -116,15 +122,15 @@ The movement test crosses all 23 terrain changes in both directions and checks c
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.2aaa (ZIP, 55.7 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2aaa/In-the-Wake-of-Rain-0.1.2aaa-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.2aab (ZIP, 59.8 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2aab/In-the-Wake-of-Rain-0.1.2aab-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
-Try holding the right mouse button, then clicking twice on the practice target. You should see one strike followed by a separate two-hit combo. Roll through the final blow of an armored guard and check that the camera stays steady. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
+Try two left clicks on the practice target, then right-click just before a guard hits you. Listen to Neil’s steps at a walk, at a run and in a crouch. Defeat a guard and fall into the water while you still have at least 2 HP. The guard should stay gone. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
 
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-`caff3cbfe287071637c81e2235d0f7cc7912413ba8b3c3ed9abd5fa6975ca931`
+`927bf1da6d8c2fd96b083cbc2736cb50506af2c70a77685a2c537dc13c758115`
 
 </details>

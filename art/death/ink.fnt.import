@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cv8qable84u8t"
+path="res://.godot/imported/ink.fnt-a10e29ca1a7bb7df9f3c9dfc71cc889f.fontdata"
+
+[deps]
+
+source_file="res://art/death/ink.fnt"
+dest_files=["res://.godot/imported/ink.fnt-a10e29ca1a7bb7df9f3c9dfc71cc889f.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

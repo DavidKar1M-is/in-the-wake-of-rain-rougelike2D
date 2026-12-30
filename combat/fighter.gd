@@ -49,6 +49,11 @@ func strike(group: StringName, reach: float, top: float, height: float, finisher
 			if not get_world_2d().direct_space_state.intersect_ray(query).is_empty():
 				continue
 			struck[target] = true
+			if target is NeilPlayer and target.try_parry(facing):
+				if not super_armor:
+					stun = 0.38
+					velocity.x = -facing * 140
+				return
 			target.take_hit(facing, finisher)
 
 func take_hit(direction: int, finisher: bool = false) -> void:

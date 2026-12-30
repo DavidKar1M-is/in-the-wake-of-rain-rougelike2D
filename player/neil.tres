@@ -2,8 +2,58 @@
 
 [ext_resource type="Texture2D" uid="uid://ign5c0dage66" path="res://art/neil.png" id="1"]
 
-[ext_resource type="Texture2D" path="res://art/swing.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/neil_blade.png" id="2"]
 [ext_resource type="Texture2D" path="res://art/neil_moves.png" id="3"]
+
+[ext_resource type="Texture2D" path="res://art/neil_low.png" id="4"]
+
+[sub_resource type="AtlasTexture" id="low0"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 442, 442)
+margin = Rect2(51, 33, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low1"]
+atlas = ExtResource("4")
+region = Rect2(444, 0, 442, 442)
+margin = Rect2(46, 32, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low2"]
+atlas = ExtResource("4")
+region = Rect2(888, 0, 442, 442)
+margin = Rect2(44, 30, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low3"]
+atlas = ExtResource("4")
+region = Rect2(1332, 0, 442, 442)
+margin = Rect2(54, 30, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low4"]
+atlas = ExtResource("4")
+region = Rect2(0, 445, 442, 442)
+margin = Rect2(59, 34, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low5"]
+atlas = ExtResource("4")
+region = Rect2(444, 445, 442, 442)
+margin = Rect2(50, 34, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low6"]
+atlas = ExtResource("4")
+region = Rect2(888, 445, 442, 442)
+margin = Rect2(52, 34, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low7"]
+atlas = ExtResource("4")
+region = Rect2(1332, 445, 442, 442)
+margin = Rect2(55, 37, 118, 58)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="f3"]
 atlas = ExtResource("1")
@@ -223,6 +273,44 @@ filter_clip = true
 
 [resource]
 animations = [{
+"name": &"sneak", "speed": 8.0, "loop": 1,
+"frames": [{"texture": SubResource("low1"), "duration": 1.0},
+{"texture": SubResource("low2"), "duration": 1.0},
+{"texture": SubResource("low3"), "duration": 1.0},
+{"texture": SubResource("low5"), "duration": 1.0},
+{"texture": SubResource("low4"), "duration": 1.0},
+{"texture": SubResource("low6"), "duration": 1.0},
+{"texture": SubResource("low7"), "duration": 1.0},
+{"texture": SubResource("low0"), "duration": 1.0}]
+},
+{
+"name": &"parry", "speed": 18.0, "loop": 0,
+"frames": [{"texture": SubResource("s0"), "duration": 1.0},
+{"texture": SubResource("s1"), "duration": 1.0},
+{"texture": SubResource("s1"), "duration": 1.0},
+{"texture": SubResource("s1"), "duration": 1.0},
+{"texture": SubResource("s1"), "duration": 1.0},
+{"texture": SubResource("s6"), "duration": 1.0},
+{"texture": SubResource("s0"), "duration": 1.0}]
+},
+{
+"name": &"recovery", "speed": 18.0, "loop": 0,
+"frames": [{"texture": SubResource("s5"), "duration": 1.0},
+{"texture": SubResource("s6"), "duration": 1.0},
+{"texture": SubResource("s6"), "duration": 1.0},
+{"texture": SubResource("s7"), "duration": 1.0},
+{"texture": SubResource("s0"), "duration": 1.0}]
+},
+{
+"name": &"get_up", "speed": 14.0, "loop": 0,
+"frames": [{"texture": SubResource("m9"), "duration": 1.0},
+{"texture": SubResource("m9"), "duration": 1.0},
+{"texture": SubResource("low0"), "duration": 1.0},
+{"texture": SubResource("low2"), "duration": 1.0},
+{"texture": SubResource("s6"), "duration": 1.0},
+{"texture": SubResource("s7"), "duration": 1.0}]
+},
+{
 "name": &"idle", "speed": 6.0, "loop": 1,
 "frames": [{"texture": SubResource("f0"), "duration": 1.0},
 {"texture": SubResource("f0"), "duration": 1.0},
@@ -270,14 +358,14 @@ animations = [{
 {"texture": SubResource("s5"), "duration": 1.0},
 {"texture": SubResource("s4"), "duration": 1.0},
 {"texture": SubResource("s3"), "duration": 1.0},
-{"texture": SubResource("s2"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s0"), "duration": 1.0}]
+{"texture": SubResource("s4"), "duration": 1.0},
+{"texture": SubResource("s5"), "duration": 1.0},
+{"texture": SubResource("s5"), "duration": 1.0}]
 },
 {
 "name": &"dash_attack", "speed": 20.0, "loop": 0,
-"frames": [{"texture": SubResource("m14"), "duration": 1.0},
-{"texture": SubResource("m14"), "duration": 1.0},
+"frames": [{"texture": SubResource("s0"), "duration": 1.0},
+{"texture": SubResource("s1"), "duration": 1.0},
 {"texture": SubResource("s2"), "duration": 1.0},
 {"texture": SubResource("s3"), "duration": 1.0},
 {"texture": SubResource("s3"), "duration": 1.0},
@@ -307,12 +395,12 @@ animations = [{
 },
 {
 "name": &"crouch", "speed": 15.0, "loop": 0,
-"frames": [{"texture": SubResource("m1"), "duration": 1.0},
-{"texture": SubResource("m0"), "duration": 1.0},
-{"texture": SubResource("m0"), "duration": 1.0},
-{"texture": SubResource("m0"), "duration": 1.0},
-{"texture": SubResource("m0"), "duration": 1.0},
-{"texture": SubResource("m1"), "duration": 1.0}]
+"frames": [{"texture": SubResource("low3"), "duration": 1.0},
+{"texture": SubResource("low7"), "duration": 1.0},
+{"texture": SubResource("low0"), "duration": 1.0},
+{"texture": SubResource("low0"), "duration": 1.0},
+{"texture": SubResource("low0"), "duration": 1.0},
+{"texture": SubResource("low3"), "duration": 1.0}]
 },
 {
 "name": &"edge_grab", "speed": 22.0, "loop": 0,

@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://cclmkgm4lgoap"]
 
 [ext_resource type="Script" uid="uid://0jsgp5dm5dvd" path="res://world/canal.gd" id="1"]
-[ext_resource type="Texture2D" uid="uid://ba873o18uugtg" path="res://art/canal.png" id="2"]
 [ext_resource type="PackedScene" path="res://world/terraces.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="4"]
 [ext_resource type="Script" uid="uid://bmpwgplkrvp06" path="res://world/rain.gd" id="5"]
@@ -9,14 +8,14 @@
 [ext_resource type="PackedScene" path="res://combat/guard.tscn" id="7"]
 [ext_resource type="Script" uid="uid://djvdme4am1v7m" path="res://combat/health.gd" id="8"]
 
-[ext_resource type="Texture2D" path="res://art/01_waterfall.png" id="9"]
-[ext_resource type="Texture2D" path="res://art/02_orangery.png" id="10"]
-[ext_resource type="Texture2D" path="res://art/04_bridge.png" id="11"]
-[ext_resource type="Texture2D" path="res://art/05_gate.png" id="12"]
 [ext_resource type="Script" path="res://world/ladder.gd" id="13"]
 
 [ext_resource type="PackedScene" path="res://world/dummy.tscn" id="14"]
 [ext_resource type="Script" path="res://world/practice.gd" id="15"]
+
+[ext_resource type="Script" path="res://world/panorama.gd" id="sky"]
+[ext_resource type="Script" path="res://world/stone.gd" id="ground"]
+[ext_resource type="Script" path="res://world/death_card.gd" id="death"]
 
 [sub_resource type="ShaderMaterial" id="water"]
 shader = ExtResource("6")
@@ -27,14 +26,16 @@ script = ExtResource("1")
 [node name="Sky" type="CanvasLayer" parent="." unique_id=1313508406]
 layer = -1
 
-[node name="Panorama" type="Sprite2D" parent="Sky" unique_id=482872927]
+[node name="Panorama" type="Node2D" parent="Sky" unique_id=482872927]
 position = Vector2(0, -155)
 scale = Vector2(1.25, 1.25)
-texture = ExtResource("9")
-centered = false
+script = ExtResource("sky")
 
 [node name="Terraces" parent="." unique_id=1058178593 instance=ExtResource("3")]
 
+
+[node name="Stone" type="Node2D" parent="Terraces"]
+script = ExtResource("ground")
 
 [node name="Neil" parent="." unique_id=188431315 instance=ExtResource("4")]
 position = Vector2(142, 576)
@@ -80,25 +81,14 @@ position = Vector2(8210, 384)
 patrol_radius = 145.0
 detection = 220.0
 
-[node name="Orangery" type="Sprite2D" parent="Sky/Panorama"]
-position = Vector2(2172,0)
-texture = ExtResource("10")
-centered = false
-
-[node name="Mill" type="Sprite2D" parent="Sky/Panorama"]
-position = Vector2(4344,0)
-texture = ExtResource("2")
-centered = false
-
-[node name="Bridge" type="Sprite2D" parent="Sky/Panorama"]
-position = Vector2(6516,0)
-texture = ExtResource("11")
-centered = false
-
-[node name="Gate" type="Sprite2D" parent="Sky/Panorama"]
-position = Vector2(8688,0)
-texture = ExtResource("12")
-centered = false
+[node name="DeathCard" type="Control" parent="Weather"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("death")
 
 [node name="Sentinel0" parent="." instance=ExtResource("7")]
 position = Vector2(1490,480)

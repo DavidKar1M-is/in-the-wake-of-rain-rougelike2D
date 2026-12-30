@@ -38,7 +38,8 @@ func _initialize() -> void:
 	check(InputMap.action_get_events("slide")[0].physical_keycode==KEY_C,"roll key")
 	check(InputMap.action_get_events("crouch")[0].physical_keycode==KEY_CTRL,"crouch key")
 	check(InputMap.action_get_events("dash")[0].physical_keycode==KEY_V,"dash key")
-	check(InputMap.action_get_events("attack")[0].button_index==MOUSE_BUTTON_RIGHT,"right click")
+	check(InputMap.action_get_events("attack")[0].button_index==MOUSE_BUTTON_LEFT,"left click")
+	check(InputMap.action_get_events("parry")[0].button_index==MOUSE_BUTTON_RIGHT,"right parry")
 	var dummy: Area2D = current_scene.get_node("PracticeDummy")
 	hero.respawn(Vector2(360,576))
 	await ticks(4)
@@ -52,12 +53,12 @@ func _initialize() -> void:
 	await ticks(13)
 	check(current_scene.freeze>0 and dummy.hits==2,"dummy receives first hit")
 	var press := InputEventMouseButton.new()
-	press.button_index = MOUSE_BUTTON_RIGHT
+	press.button_index = MOUSE_BUTTON_LEFT
 	press.pressed = true
 	Input.parse_input_event(press)
 	await ticks(1)
 	var release := InputEventMouseButton.new()
-	release.button_index = MOUSE_BUTTON_RIGHT
+	release.button_index = MOUSE_BUTTON_LEFT
 	Input.parse_input_event(release)
 	await ticks(52)
 	check(dummy.hits==3,"second click during hitstop")
@@ -189,7 +190,7 @@ func _initialize() -> void:
 	hero.take_hit(1)
 	await ticks(25)
 	check(hero.hp==0 and hero.sprite.animation==&"death","player death")
-	await ticks(80)
+	await ticks(195)
 	check(current_scene.get_node("Neil").hp==5,"restart")
 	print("Combat failures: ",failures)
 	quit(failures)
