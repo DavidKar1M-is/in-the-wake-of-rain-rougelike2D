@@ -7,52 +7,79 @@
 
 [ext_resource type="Texture2D" path="res://art/neil_traversal.png" id="motion"]
 
-[sub_resource type="AtlasTexture" id="motion0"]
-atlas = ExtResource("motion")
-region = Rect2(0, 0, 314, 314)
-margin = Rect2(85, 85, 186, 186)
+[ext_resource type="Texture2D" path="res://art/neil_roll.png" id="roll"]
+
+[ext_resource type="Texture2D" path="res://art/neil_roll_entry.png" id="entry"]
+
+[sub_resource type="AtlasTexture" id="roll0"]
+atlas = ExtResource("roll")
+region = Rect2(0, 0, 362, 362)
+margin = Rect2(70, 26, 138, 138)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion1"]
-atlas = ExtResource("motion")
-region = Rect2(314, 0, 313, 314)
-margin = Rect2(87, 89, 187, 186)
+[sub_resource type="AtlasTexture" id="roll1"]
+atlas = ExtResource("roll")
+region = Rect2(362, 0, 362, 362)
+margin = Rect2(81, 39, 138, 138)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion2"]
-atlas = ExtResource("motion")
-region = Rect2(627, 0, 314, 314)
-margin = Rect2(93, 105, 186, 186)
+[sub_resource type="AtlasTexture" id="roll2"]
+atlas = ExtResource("roll")
+region = Rect2(724, 0, 362, 362)
+margin = Rect2(93, 21, 138, 138)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion3"]
-atlas = ExtResource("motion")
-region = Rect2(941, 0, 313, 314)
-margin = Rect2(91, 93, 187, 186)
+[sub_resource type="AtlasTexture" id="roll3"]
+atlas = ExtResource("roll")
+region = Rect2(1086, 0, 362, 362)
+margin = Rect2(79, 50, 138, 138)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion4"]
-atlas = ExtResource("motion")
-region = Rect2(0, 314, 314, 313)
-margin = Rect2(81, 104, 186, 187)
+[sub_resource type="AtlasTexture" id="roll4"]
+atlas = ExtResource("entry")
+region = Rect2(0, 0, 1254, 1254)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion5"]
-atlas = ExtResource("motion")
-region = Rect2(314, 314, 313, 313)
-margin = Rect2(92, 114, 187, 187)
+[sub_resource type="AtlasTexture" id="roll5"]
+atlas = ExtResource("roll")
+region = Rect2(362, 362, 362, 362)
+margin = Rect2(58, 81, 138, 138)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion6"]
-atlas = ExtResource("motion")
-region = Rect2(627, 314, 314, 313)
-margin = Rect2(87, 108, 186, 187)
+[sub_resource type="AtlasTexture" id="roll6"]
+atlas = ExtResource("roll")
+region = Rect2(724, 362, 362, 362)
+margin = Rect2(69, 79, 138, 138)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="motion7"]
-atlas = ExtResource("motion")
-region = Rect2(941, 314, 313, 313)
-margin = Rect2(76, 82, 187, 187)
+[sub_resource type="AtlasTexture" id="roll7"]
+atlas = ExtResource("roll")
+region = Rect2(1086, 362, 362, 362)
+margin = Rect2(70, 75, 138, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="roll8"]
+atlas = ExtResource("roll")
+region = Rect2(0, 724, 362, 362)
+margin = Rect2(61, 60, 138, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="roll9"]
+atlas = ExtResource("roll")
+region = Rect2(362, 724, 362, 362)
+margin = Rect2(78, 51, 138, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="roll10"]
+atlas = ExtResource("roll")
+region = Rect2(724, 724, 362, 362)
+margin = Rect2(56, 44, 138, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="roll11"]
+atlas = ExtResource("roll")
+region = Rect2(1086, 724, 362, 362)
+margin = Rect2(54, 38, 138, 138)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="motion8"]
@@ -813,32 +840,44 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("motion0")
+"texture": SubResource("roll0")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion1")
+"texture": SubResource("roll1")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion2")
+"texture": SubResource("roll2")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion3")
+"texture": SubResource("roll3")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion4")
+"texture": SubResource("roll4")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion5")
+"texture": SubResource("roll5")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion6")
+"texture": SubResource("roll6")
 }, {
 "duration": 1.0,
-"texture": SubResource("motion7")
+"texture": SubResource("roll7")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll8")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll9")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll10")
+}, {
+"duration": 1.0,
+"texture": SubResource("roll11")
 }],
 "loop": 0,
 "name": &"slide",
-"speed": 24.0
+"speed": 36.0
 }, {
 "frames": [{
 "duration": 1.0,

@@ -35,7 +35,7 @@ func _initialize() -> void:
 	check(InputMap.action_get_events("run")[0].physical_keycode == KEY_SHIFT,"Shift")
 	var clips := {"idle":6,"run":8,"attack":12,"death":11,"hurt":4,"jump":3,"up_to_fall":2,
 		"fall":3,"edge_grab":5,"edge_idle":6,"wall_slide":3,"crouch":6,"dash":7,
-		"dash_attack":10,"slide":8,"wall_off":3,"brake":3,"ladder_grab":8,"drown":12}
+		"dash_attack":10,"slide":12,"wall_off":3,"brake":3,"ladder_grab":8,"drown":12}
 	for key in clips:
 		check(player.sprite.sprite_frames.get_frame_count(key)==clips[key],key)
 	var tiles: TileMapLayer = current_scene.get_node("Terraces")

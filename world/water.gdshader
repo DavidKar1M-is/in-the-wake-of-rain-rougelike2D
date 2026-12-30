@@ -1,7 +1,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 uniform float water_time;
-uniform float moon_x;
+#include "res://world/clouds.gdshaderinc"
 uniform float moon_visible;
 uniform float flow_speed : hint_range(0.1, 3.0) = 1.0;
 
@@ -25,8 +25,11 @@ void fragment() {
 	vec3 reflections = mix(vec3(0.035, 0.37, 0.4), vec3(0.97, 0.65, 0.23), highlight);
 	deep += reflections * glint * (0.86 - y * 0.55) * (0.44 + 0.56 * sin(phase + t * 1.7));
 	deep += vec3(0.24, 0.54, 0.54) * (1.0 - smoothstep(0.002, 0.018, y));
-	float distance_x = abs(SCREEN_UV.x-moon_x + 0.016*sin(phase+t));
+	float distance_x = abs(SCREEN_UV.x-center.x/1280.0 + 0.016*sin(phase+t));
 	float path = 1.0-smoothstep(0.,0.075+0.055*y,distance_x);
-	deep += vec3(0.48,0.86,0.75)*path*moon_visible*glint*glint*(0.25+0.65*broken);
+	if (path > 0. && moon_visible > 0.) {
+		float cloud_light = 1. - 0.89*cloud_cover(center);
+		deep += vec3(0.48,0.86,0.75)*path*moon_visible*cloud_light*glint*glint*(0.25+0.65*broken);
+	}
 	COLOR = vec4(deep, 0.89);
 }

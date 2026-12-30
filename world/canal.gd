@@ -17,6 +17,7 @@ var water_time := 0.0
 
 func _ready() -> void:
 	player.travel_limit = width
+	panorama.bind_water(water)
 	player.finishing_blow.connect(_heavy_impact)
 	$PracticeDummy.impact.connect(_impact)
 	for fighter in get_tree().get_nodes_in_group("guards") + [player]:
@@ -88,8 +89,7 @@ func _process(delta: float) -> void:
 	panorama.follow(camera.get_screen_center_position() - camera.offset, width)
 	water_time += delta
 	water.set_shader_parameter("water_time",water_time)
-	water.set_shader_parameter("moon_x",panorama.moon_center.x/1280.0)
-	water.set_shader_parameter("moon_visible",panorama.moon_visible)
+
 
 
 func _set_frozen(active: bool) -> void:

@@ -26,7 +26,7 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.2aab (Fix 1)** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
+**Playable prototype · 0.1.2bba** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
@@ -69,6 +69,10 @@ Falling into the water costs **1 HP**, even during a roll. You return to your la
 
 <!-- Add one English paragraph per game version here, newest first. -->
 
+### 0.1.2bba · Above the ridge
+
+Stand still by the canal and watch two banks of clouds drift across the moon. Its turquoise halo fades into the sky above the peaks, and the reflection disappears behind the trees and rooftops that hide the moon. The distant hills now meet the river. Neil tucks his head and rolls over his shoulder in 12 new frames, with the same speed, distance and time to dodge.
+
 ### 0.1.2aab · Fix 1 · A moment to strike
 
 Parry a guard and watch the blade fly up. Even an armored guard steps back and drops to one knee, leaving 2.5 seconds for double damage. Guards now match their stride to the ground and climb ladders 25% slower than Neil. Neil rolls over his shoulders, brakes after a sprint and catches the new stone lips with both hands. Start a sprint before jumping to carry your speed. In the darker valley, trees and rooftops hide the moon and its reflection fades with it. Press P to pause or resume.
@@ -101,7 +105,7 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
 - [Neil’s animations](player/neil.tres) contain 23 clips, including a crouch walk, a parry and two recovery sequences. [Footsteps](player/footsteps.gd) play on the frames where a boot meets the ground. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range, chase distance, stagger duration and ladder speed ratio in the Inspector.
-- [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`. Tune the moon radius, halo, background blur and each landmark’s horizontal travel on [Panorama](world/panorama.gd) and adjust the rough surface on [Stone](world/stone.gd).
+- [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`. Tune the moon position, radius, halo, cloud speeds, background blur and each landmark’s horizontal travel on [Panorama](world/panorama.gd) and adjust the rough surface on [Stone](world/stone.gd).
 - [Terraces](world/terraces.tscn) contains an editable `TileMapLayer` with collision shapes. **Running [the terrain builder](world/build.gd) overwrites manual edits to this scene.**
 
 The playable character uses the original painted artwork and new movement poses. The earlier pixel-art experiment and its generator are archived for reference. Animation reference by [Clembod](https://clembod.itch.io/). The reference sprite pack is not included.
@@ -120,7 +124,7 @@ godot --headless --fixed-fps 60 --script tests/canal_update.gd
 godot --headless --fixed-fps 60 --script tests/fixes.gd
 ```
 
-The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence.
+The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning. The canal test checks layer boundaries, footstep timing, parries, recovery, death messages and patrol persistence. The fixes test checks all 12 roll poses, travel distance, the mountain skyline, cloud motion, pause and moon occlusion.
 
 </details>
 
@@ -128,15 +132,15 @@ The movement test crosses all 23 terrain changes in both directions and checks c
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.2aab Fix 1 (ZIP, 62.8 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2aab-fix.1/In-the-Wake-of-Rain-0.1.2aab-fix.1-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.2bba (ZIP, 65.1 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2bba/In-the-Wake-of-Rain-0.1.2bba-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
-Right-click just before an armored guard hits you, then left-click to strike while the guard kneels. Try jumping away from a stone lip, starting a sprint in midair and pausing mid-roll. Defeat a guard and fall into the water while you still have at least 2 HP. The guard should stay gone. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
+Press C while moving in either direction and watch Neil land on his forearm before rolling onto his back. Stand still to watch the clouds, then walk behind the canopy and check that the moonlight fades from the water. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
 
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-`14aa1df743af4bdfdeb66c802ae3765fb9c635d3eef6f926f9540e93725f612e`
+`e1d2aac7bff86cb867c6ae546f37b4c4caa459013558d6607617cc20094c5577`
 
 </details>

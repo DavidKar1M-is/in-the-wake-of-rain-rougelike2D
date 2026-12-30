@@ -22,6 +22,7 @@ func _initialize() -> void:
 		if other != guard:
 			other.queue_free()
 	await ticks(6)
+	await check_roll()
 	await check_running()
 	await check_walls()
 	await check_ladders()
@@ -30,6 +31,29 @@ func _initialize() -> void:
 	check_moon()
 	print("Fixes failures: ",failures)
 	quit(failures)
+
+func check_roll() -> void:
+	var clips := neil.sprite.sprite_frames
+	var replacement := clips.get_frame_texture(&"slide",4) as AtlasTexture
+	check(replacement.atlas.resource_path.ends_with("neil_roll_entry.png"),"forearm landing on frame five")
+	check(clips.get_animation_speed(&"slide")==36,"roll frame rate")
+	var start := neil.position
+	var frames := {}
+	Input.action_press("slide")
+	await ticks(1)
+	Input.action_release("slide")
+	for i in 20:
+		if not neil.action and i==0:
+			await ticks(1)
+		check(neil.action==&"slide","dodge duration")
+		frames[neil.sprite.frame]=true
+		check(absf(neil.velocity.x-560.0)<0.5,"roll speed")
+		if i==19:
+			check(absf(neil.position.x-start.x-560.0/3.0)<1,"roll distance")
+		await ticks(1)
+	check(frames.size()==12 and not neil.action,"twelve roll poses in 20 physics ticks")
+	neil.respawn(start)
+	await ticks(4)
 
 func check_running() -> void:
 	Input.action_press("right")
@@ -140,8 +164,11 @@ func check_pause() -> void:
 	await ticks(2)
 	key_p(false)
 	var time: float = current_scene.water_time
+	var pano: CanalPanorama = current_scene.panorama
+	var offset := pano.cloud_offset
 	var at := guard.position
 	await ticks(12)
+	check(pano.cloud_offset==offset,"clouds stop on pause")
 	check(paused and current_scene.water_time==time and guard.position==at,"pause stops scene")
 	key_p(true)
 	await ticks(2)
@@ -151,10 +178,25 @@ func check_pause() -> void:
 
 func check_moon() -> void:
 	var pano: CanalPanorama = current_scene.panorama
+	var wind := pano.cloud_offset
+	pano._process(1.0)
+	check(wind != pano.cloud_offset and pano.water.get_shader_parameter("cloud_offset")==pano.cloud_offset,"autonomous clouds")
+	check(pano.moon_center.is_equal_approx(Vector2(263.68,120.24)),"moon coordinates")
+	check(pano.sky.get_index()==0,"sky is behind all planes")
+	var clearance := INF
+	# At the lowest camera position the ridge is highest on screen.
+	var floor_y := pano.position.y
+	pano.position.y = -155
+	for x in range(int(pano.WIDTH)):
+		clearance = minf(clearance,pano.ridge_y(pano.position.x+x*pano.scale.x) - pano.moon_center.y-pano.moon_radius)
+	pano.position.y = floor_y
+	print("Minimum clearance ",clearance)
+	check(clearance>0,"disc clears every mountain and tower in the distant range")
 	var brightest := 0.0
 	var darkest := 1.0
 	for i in range(101):
 		pano.follow(Vector2(640+(current_scene.width-1280)*i/100.0,360),current_scene.width)
+		check(pano.water.get_shader_parameter("moon_visible")==pano.moon_visible,"reflection follows occlusion")
 		brightest = maxf(brightest,pano.moon_visible)
 		darkest = minf(darkest,pano.moon_visible)
 		check(pano.sky.get_global_transform().origin.length()<0.1,"camera-relative night sky")

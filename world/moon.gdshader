@@ -1,8 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
-uniform vec2 center;
+#include "res://world/clouds.gdshaderinc"
 uniform float radius = 43.0;
-uniform float halo_size = 155.0;
+uniform vec2 halo_size = vec2(205.,136.);
 
 float noise2(vec2 p) {
 	vec2 a = floor(p);
@@ -15,14 +15,18 @@ void fragment() {
 	vec2 p = UV * vec2(1280.,720.) - center;
 	float d = length(p);
 	float disc = 1.0-smoothstep(radius-1.0,radius+0.8,d);
-	float halo = exp(-max(d-radius,0.)*4.0/halo_size);
-	float haze = (1.-smoothstep(0.0,350.,UV.y*720.))*0.55;
-	vec3 sky = vec3(0.004,0.022,0.075);
-	vec3 glow = vec3(0.23,0.8,0.81);
-	float alpha = haze + (1.0-haze)*halo*0.8;
-	vec3 atmosphere = mix(sky,glow,halo*0.77);
+	// Use the distance from the rim to the outer ellipse in this direction.
+	float outer = d / max(length(p / halo_size), 0.0001);
+	float t = clamp((d-radius)/max(outer-radius,1.),0.,1.);
+	float halo = (1.-smoothstep(0.,1.,t))*exp(-1.75*t);
+	float y = UV.y*720.;
+	float grain = noise2(p/2.0)*0.011 + noise2(p/32.0)*0.016;
+	vec3 sky = mix(vec3(0.004,0.055,0.116),vec3(0.045,0.268,0.364),smoothstep(0.,345.,y));
+	vec3 atmosphere = sky + vec3(0.21,0.66,0.59)*halo + grain;
 	float maria = noise2(p/12.)*0.53 + noise2(p/5.)*0.28 + noise2(p/2.)*0.19;
 	vec3 moon = mix(vec3(0.49,0.84,0.79),vec3(0.91,1.,0.90),smoothstep(0.18,0.75,maria));
 	moon += vec3(0.09,0.06,0.05)*smoothstep(radius-4.,radius,d);
-	COLOR = vec4(mix(atmosphere, moon, disc),mix(alpha,1.0,disc));
+	float cover = cloud_cover(UV*vec2(1280.,720.));
+	vec3 clouds = sky + vec3(0.077,0.174,0.195) + vec3(0.12,0.26,0.23)*halo;
+	COLOR = vec4(mix(mix(atmosphere,moon,disc), clouds, cover*0.89),1.);
 }

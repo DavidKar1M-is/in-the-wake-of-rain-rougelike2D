@@ -1,6 +1,9 @@
 shader_type canvas_item;
 render_mode unshaded;
-uniform bool painted_moon = false;
+uniform bool is_valley = false;
+uniform sampler2D ridge : filter_linear, repeat_disable;
+uniform float bank_y;
+uniform float edge_fade;
 uniform float softness : hint_range(0.0, 3.0) = 0.94;
 uniform float exposure : hint_range(0.1, 1.0) = 0.68;
 
@@ -9,12 +12,13 @@ void fragment() {
 	vec4 c = texture(TEXTURE, UV) * 0.28;
 	c += (texture(TEXTURE, UV + r) + texture(TEXTURE, UV - r)
 		+ texture(TEXTURE, UV + vec2(r.x,-r.y)) + texture(TEXTURE, UV + vec2(-r.x,r.y))) * 0.18;
-	// The middle valley already contains a full moon. Continue the cloud bank across it.
-	if (painted_moon) {
-		vec2 local = UV / TEXTURE_PIXEL_SIZE - vec2(1566.0,172.0);
-		float mask = 1.0-smoothstep(76.,132.,length(local*vec2(0.9,1.2)));
-		vec2 cloud = UV - vec2(566.,8.)*TEXTURE_PIXEL_SIZE;
-		c = mix(c,texture(TEXTURE,cloud),mask);
+	if (is_valley) {
+		float y = UV.y / TEXTURE_PIXEL_SIZE.y;
+		float crest = texture(ridge,vec2(UV.x,0.5)).r / TEXTURE_PIXEL_SIZE.y;
+		c.a *= smoothstep(crest-edge_fade,crest-3.,y);
+		// The old lower ridge lies below the new shoreline.
+		c.a *= 1.-smoothstep(bank_y,bank_y+2.,y);
+		c.rgb = mix(c.rgb,vec3(0.09,0.33,0.41),0.55*smoothstep(bank_y-26.,bank_y,y));
 	}
 	float leaf = smoothstep(0.01,0.18,c.g - max(c.r,c.b));
 	float lantern = smoothstep(0.10,0.5,c.r - c.b)*smoothstep(0.0,0.14,c.r-c.g);
