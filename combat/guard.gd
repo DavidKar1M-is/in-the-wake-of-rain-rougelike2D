@@ -1,13 +1,21 @@
+class_name CanalGuard
 extends "res://combat/fighter.gd"
 
 enum Mode { PATROL, CHASE, ATTACK, RETURN, DEAD }
 @export var patrol_radius := 65.0
 @export var detection := 245.0
 @export var sight_distance := 670.0
-@export var pursuit_speed := 300.0
+@export var pursuit_speed := 210.0
+@export var patrol_speed := 36.4
+@export var return_speed := 112.0
+@export var launch_speed := 231.0
+@export var crossing_speed := 266.0
+@export var jump_height := 172.0
+@export var practice_boundary := 1280.0
 @export var lost_delay := 0.85
+var flight_gravity := 1950.0
 @onready var home := global_position
-@onready var player := get_tree().get_first_node_in_group("hero")
+@onready var player: NeilPlayer = get_tree().get_first_node_in_group("hero")
 @onready var floor_map: TileMapLayer = get_node("../Terraces")
 var mode := Mode.PATROL
 var patrol_dir := -1
@@ -21,7 +29,7 @@ var landing_x := 0.0
 var jumping := false
 
 func _visible_target(offset: Vector2) -> bool:
-	if player.hp == 0 or player.action == &"drown" or offset.length() > sight_distance:
+	if player.position.x < practice_boundary or player.hp == 0 or player.action == &"drown" or offset.length() > sight_distance:
 		return false
 	var eyes := global_position - Vector2(0,95)
 	var head: Vector2 = player.global_position - Vector2(0,91)
@@ -43,12 +51,13 @@ func _physics_process(delta: float) -> void:
 			mode = Mode.CHASE
 	else:
 		unseen += delta
-		if mode in [Mode.ATTACK,Mode.CHASE] and (unseen >= lost_delay or player.hp == 0):
+		if mode in [Mode.ATTACK,Mode.CHASE] and (unseen >= lost_delay or player.hp == 0 or player.position.x < practice_boundary):
 			mode = Mode.RETURN
 	if jumping and is_on_floor() and velocity.y >= 0:
 		jumping = false
+		flight_gravity = 1950
 	if jumping:
-		velocity.x = clampf((landing_x-position.x)*12,-380,380)
+		velocity.x = clampf((landing_x-position.x)*12,-crossing_speed,crossing_speed)
 		sprite.play(&"walk")
 	elif not is_on_floor():
 		velocity.x = move_toward(velocity.x,0,delta*600)
@@ -58,7 +67,7 @@ func _physics_process(delta: float) -> void:
 			Mode.PATROL:
 				if (position.x - home.x) * patrol_dir >= patrol_radius:
 					patrol_dir *= -1
-				_walk(position.x + patrol_dir*64,52)
+				_walk(position.x + patrol_dir*64,patrol_speed)
 			Mode.CHASE:
 				face(offset.x)
 				if seen and absf(offset.x) < 85 and absf(offset.y) < 62:
@@ -73,11 +82,12 @@ func _physics_process(delta: float) -> void:
 				if absf(position.x-home.x) <= 5:
 					mode = Mode.PATROL
 				else:
-					_walk(home.x,160)
+					_walk(home.x,return_speed)
 			Mode.ATTACK:
 				_attack(delta,offset)
-	velocity.y += 1950 * delta
+	velocity.y += flight_gravity * delta
 	move_and_slide()
+	position.x = maxf(practice_boundary+26,position.x)
 	if position.y > 620 and mode != Mode.DEAD:
 		global_position = home
 		jumping = false
@@ -85,11 +95,21 @@ func _physics_process(delta: float) -> void:
 		mode = Mode.PATROL
 
 func _attack(delta: float, offset: Vector2) -> void:
-	# Both combos have a wind-up, two separate strikes and recovery.
+	# Armored guards branch into a separate finishing animation after strike two.
 	# Track the player through the wind-up and the active contact window.
 	face(offset.x)
 	var frame := int(elapsed * 16)
 	elapsed += delta
+	if super_armor and frame >= 18 and frame < 30:
+		sprite.animation = &"finisher"
+		sprite.pause()
+		sprite.frame = frame - 18
+		if sprite.frame in [6,7,8]:
+			if swing != 2:
+				struck.clear()
+				swing = 2
+			strike(&"hero",115,112,108,true)
+		return
 	if frame >= 22:
 		combo = 1-combo
 		mode = Mode.CHASE
@@ -137,22 +157,29 @@ func _walk(target_x: float, pace: float) -> void:
 				break
 			next += direction
 			floor_y = _surface(next)
-		if floor_y == INF or absf(floor_y-position.y)>192:
+		if floor_y == INF or absf(floor_y-roundf(position.y))>192:
 			sprite.play(&"idle")
 			return
 		landing_x = next*96+48
 		jumping = true
-		velocity.y = -985
-		velocity.x = direction*330
+		# A shallow arc across water, just enough clearance for the taller steps.
+		var rise := position.y - floor_y
+		var apex := maxf(rise+16, jump_height if absf(landing_x-position.x)>110 else 55)
+		var duration := maxf(0.55,absf(landing_x-position.x)/crossing_speed + 0.04)
+		flight_gravity = 2.0*pow((sqrt(apex)+sqrt(apex-rise))/duration,2)
+		velocity.y = -sqrt(2.0*flight_gravity*apex) - flight_gravity/120.0
+		velocity.x = direction * launch_speed
 		return
 	velocity.x = direction*pace
 	sprite.play(&"walk")
 
-func take_hit(direction: int) -> void:
+func take_hit(direction: int, finisher: bool = false) -> void:
 	if immunity > 0 or hp == 0:
 		return
-	super.take_hit(direction)
+	super.take_hit(direction,finisher)
 	queue_redraw()
+	if hp > 0 and super_armor:
+		return
 	if hp == 0:
 		mode = Mode.DEAD
 		sprite.play("dead")
@@ -169,6 +196,8 @@ func take_hit(direction: int) -> void:
 		velocity.x = 0
 
 func _draw() -> void:
-	if hp > 0 and hp < max_hp:
+	if super_armor and hp > 0:
+		draw_colored_polygon(PackedVector2Array([Vector2(-7,-143),Vector2(-7,-151),Vector2(0,-148),Vector2(7,-151),Vector2(7,-143),Vector2(0,-137)]), Color("ffce72"))
+	if hp > 0 and (hp < max_hp or super_armor):
 		draw_rect(Rect2(-25,-133,50,5),Color("171622"))
-		draw_rect(Rect2(-24,-132,48.0*hp/max_hp,3),Color("ff7259"))
+		draw_rect(Rect2(-24,-132,48.0*hp/max_hp,3),Color("ffce72") if super_armor else Color("ff7259"))

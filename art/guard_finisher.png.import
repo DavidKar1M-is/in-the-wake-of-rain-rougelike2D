@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ign5c0dage66"
-path="res://.godot/imported/courier.png-d842c9efeba69063eb85bc6b234ae1ad.ctex"
+uid="uid://gb0ls6yvpntl"
+path="res://.godot/imported/guard_finisher.png-f9be56cf4f02396e9987dc42cf4a6bfe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/courier.png"
-dest_files=["res://.godot/imported/courier.png-d842c9efeba69063eb85bc6b234ae1ad.ctex"]
+source_file="res://art/guard_finisher.png"
+dest_files=["res://.godot/imported/guard_finisher.png-f9be56cf4f02396e9987dc42cf4a6bfe.ctex"]
 
 [params]
 

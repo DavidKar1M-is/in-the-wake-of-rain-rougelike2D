@@ -1,4 +1,5 @@
 extends "res://combat/fighter.gd"
+class_name NeilPlayer
 
 @export var speed := 420.0
 @export var walk_speed := 245.0
@@ -12,6 +13,7 @@ extends "res://combat/fighter.gd"
 @export var dash_speed := 670.0
 
 @onready var body: CollisionShape2D = $Body
+@onready var combo: NeilCombo = $Combo
 var grace := 0.0
 var buffered := 0.0
 var action: StringName = &""
@@ -21,10 +23,14 @@ var dodge_cd := 0.0
 var dash_cd := 0.0
 var detached := 0.0
 var ledge := Vector2.ZERO
-var ladder: Node2D
+var ladder: CanalLadder
 var water_y := 619.0
 
 func _action(next: StringName) -> void:
+	if next != &"attack":
+		combo.reset()
+		if next:
+			combo.recovery = 0
 	action = next
 	elapsed = 0
 	struck.clear()
@@ -40,6 +46,8 @@ func _action(next: StringName) -> void:
 func _pose(delta: float) -> bool:
 	var frames := sprite.sprite_frames
 	var f := int(elapsed * frames.get_animation_speed(action) + 0.0001)
+	if action == &"attack":
+		f += combo.first_frame()
 	var count := frames.get_frame_count(action)
 	sprite.frame = mini(count - 1, f)
 	elapsed += delta
@@ -67,8 +75,22 @@ func _physics_process(delta: float) -> void:
 		return
 	if action == &"hurt":
 		_action(&"")
+	combo.tick(delta)
+	var attack_pressed := Input.is_action_just_pressed("attack")
+	if action == &"attack":
+		if attack_pressed:
+			combo.queue_next()
+		if elapsed * sprite.sprite_frames.get_animation_speed(action) >= 6 - 0.0001:
+			if combo.advance():
+				elapsed = 0
+				struck.clear()
+				hitbox = Rect2()
+				face(Input.get_axis("left","right"))
+			else:
+				_action(&"")
+				attack_pressed = false
 	# End movement and invulnerability on the same tick, before processing input.
-	if action in [&"slide",&"dash",&"dash_attack",&"attack"]:
+	if action in [&"slide",&"dash",&"dash_attack"]:
 		var frames := sprite.sprite_frames
 		if elapsed * frames.get_animation_speed(action) + 0.0001 >= frames.get_frame_count(action):
 			velocity.x = clampf(velocity.x,-speed,speed)
@@ -106,11 +128,12 @@ func _physics_process(delta: float) -> void:
 		elif Input.is_action_just_pressed("dash") and dash_cd <= 0:
 			_action(&"dash")
 			dash_cd = 0.75
-		elif Input.is_action_just_pressed("attack"):
+		elif attack_pressed:
 			_action(&"attack")
+			combo.start()
 		elif low and is_on_floor() and not jump and not action:
 			_action(&"crouch")
-	if action == &"dash" and Input.is_action_just_pressed("attack"):
+	if action == &"dash" and attack_pressed:
 		_action(&"dash_attack")
 	var pace := speed if Input.is_action_pressed("run") else walk_speed
 	if action == &"crouch":
@@ -120,6 +143,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = slide_speed*facing
 	elif action == &"dash" or (action == &"dash_attack" and elapsed < 0.2):
 		velocity.x = dash_speed*facing
+		if action == &"dash_attack" and elapsed < 0.15:
+			_limit_windup(delta)
 	grace = coyote_time if is_on_floor() else maxf(0,grace-delta)
 	buffered = jump_buffer if jump else maxf(0,buffered-delta)
 	if buffered > 0 and grace > 0 and action not in [&"slide",&"dash"]:
@@ -139,6 +164,15 @@ func _physics_process(delta: float) -> void:
 	else:
 		_locomotion(axis)
 
+# Keep the first target in front of the blade until the active dash frames.
+func _limit_windup(delta: float) -> void:
+	var targets := get_tree().get_nodes_in_group("guards")
+	targets.append_array(get_tree().get_nodes_in_group("practice"))
+	for target: Node2D in targets:
+		var distance := (target.global_position.x-global_position.x)*facing
+		if distance >= 0 and target.hp > 0 and absf(global_position.y-target.global_position.y)<65:
+			velocity.x = facing * minf(absf(velocity.x),maxf(0,distance-42)/delta)
+
 func _animate_action(delta: float) -> void:
 	if action == &"crouch":
 		_pose(delta)
@@ -148,13 +182,8 @@ func _animate_action(delta: float) -> void:
 		return
 	_pose(delta)
 	if action == &"attack":
-		if sprite.frame in [5,6,7]:
-			strike(&"guards", 105, 106, 87)
-		elif sprite.frame in [9,10]:
-			if not struck.has("second"):
-				struck.clear()
-				struck["second"] = true
-			strike(&"guards", 103, 114, 90)
+		if sprite.frame in [3,4,7,8]:
+			strike(&"guards", 104, 98, 78)
 	elif action == &"dash_attack" and sprite.frame in [3,4,5,6,7]:
 		strike(&"guards", 116, 92, 67)
 
@@ -192,9 +221,9 @@ func _climb(delta: float, axis: float, jump: bool, up: bool, low: bool) -> void:
 			return
 		position.y += vertical * delta * 185
 		sprite.frame = int(absf(position.y-ladder.position.y)/9)%8
-		if position.y <= ladder.position.y or position.y >= ladder.position.y+ladder.get("height"):
+		if position.y <= ladder.position.y or position.y >= ladder.position.y+ladder.height:
 			var top := position.y <= ladder.position.y
-			position.y = ladder.position.y if top else ladder.position.y+ladder.get("height")
+			position.y = ladder.position.y if top else ladder.position.y+ladder.height
 			if top:
 				position.x += 58
 			_action(&"")
@@ -211,10 +240,15 @@ func _climb(delta: float, axis: float, jump: bool, up: bool, low: bool) -> void:
 		_action(&"edge_idle")
 		sprite.play()
 
-func take_hit(direction: int) -> void:
+func _input(event: InputEvent) -> void:
+	# Keep clicks that arrive while a hit pauses the physics ticks.
+	if action == &"attack" and event.is_action_pressed("attack"):
+		combo.queue_next()
+
+func take_hit(direction: int, finisher: bool = false) -> void:
 	if hp == 0 or immunity > 0 or action in [&"slide",&"drown"]:
 		return
-	super.take_hit(direction)
+	super.take_hit(direction,finisher)
 	_action(&"death" if hp == 0 else &"hurt")
 
 func submerge(level: float) -> void:

@@ -1,6 +1,6 @@
 extends SceneTree
 
-var player
+var player: NeilPlayer
 var errors := 0
 func check(ok: bool, label: String) -> void:
 	if not ok:
@@ -14,7 +14,7 @@ func ticks(count: int) -> void:
 func _initialize() -> void:
 	change_scene_to_file("res://world/canal.tscn")
 	await scene_changed
-	player = current_scene.get_node("Player")
+	player = current_scene.get_node("Neil")
 	for guard in get_nodes_in_group("guards"):
 		guard.queue_free()
 	await ticks(5)
@@ -25,7 +25,7 @@ func _initialize() -> void:
 	for key in clips:
 		check(player.sprite.sprite_frames.get_frame_count(key)==clips[key],key)
 	var tiles: TileMapLayer = current_scene.get_node("Terraces")
-	check(tiles.get_cell_source_id(Vector2i(7,7)) == -1,"no underwater ledge")
+	check(tiles.get_cell_source_id(Vector2i(30,7)) == -1,"no underwater ledge")
 	var spans: Array[Vector3i] = []
 	for x in tiles.get_used_rect().end.x:
 		for y in 8:
@@ -64,7 +64,7 @@ func _initialize() -> void:
 			Input.action_release("jump")
 			await ticks(2)
 	print("Tested ",2*(spans.size()-1)," jumps")
-	player.respawn(Vector2(566,576))
+	player.respawn(Vector2(2870,576))
 	Input.action_press("right")
 	await ticks(12)
 	check(not player.is_on_floor(), "left edge")
@@ -108,16 +108,16 @@ func _initialize() -> void:
 	check(player.action == &"crouch" and player.body.shape.size.y<60,"crouch")
 	Input.action_release("crouch")
 	await ticks(3)
-	player.respawn(Vector2(665,614))
+	player.respawn(Vector2(2960,614))
 	await ticks(18)
 	check(player.action == &"drown" and player.hp==4,"water costs one")
 	await ticks(49)
 	check(player.is_on_floor() and player.hp==4,"water recovery")
 	player.hp=1
-	player.respawn(Vector2(665,622))
+	player.respawn(Vector2(2960,622))
 	await ticks(25)
 	check(player.hp==0 and player.sprite.animation==&"drown" and player.sprite.frame>0,"drowning death")
 	await ticks(76)
-	check(current_scene.get_node("Player").hp==5,"water death reset")
+	check(current_scene.get_node("Neil").hp==5,"water death reset")
 	print("Movement failures: ",errors)
 	quit(errors)

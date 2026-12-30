@@ -1,4 +1,4 @@
-// Original pixel courier. Run with node tools/animate.mjs from the project root.
+// Archived Neil pixel reference. Run with node tools/animate.mjs from the project root.
 // Pose timing follows the supplied Warrior movement reference. No external sprites needed.
 import {writeFileSync} from 'node:fs'
 import {crc32, deflateSync} from 'node:zlib'

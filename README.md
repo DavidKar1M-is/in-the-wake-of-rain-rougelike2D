@@ -26,11 +26,11 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 
 ## Play locally
 
-**Playable prototype · 0.1.1aac** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
+**Playable prototype · 0.1.2aaa** &nbsp; / &nbsp; Starting area — **Moonlit Canal**
 
 1. [Download the project ZIP](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/archive/refs/heads/main.zip) and extract it, or clone this repository.
 2. In the Godot Project Manager, choose **Import** and select [`project.godot`](project.godot). The game was tested on Godot `4.8.stable.steam` (`6b1d9928d`).
-3. Open the project and press <kbd>F5</kbd>. The courier starts by the waterfall.
+3. Open the project and press <kbd>F5</kbd>. Neil starts by the waterfall. Practice on the wooden target before climbing the steps.
 
 ## Controls
 
@@ -39,17 +39,20 @@ You’re the courier in the red scarf. Across the Moonlit Canal, the mill window
 | Walk | <kbd>A</kbd> / <kbd>D</kbd> or <kbd>←</kbd> / <kbd>→</kbd> |
 | Run | Hold <kbd>Shift</kbd> while moving |
 | Jump | <kbd>Space</kbd>. Release early for a short jump. |
-| Two-hit combo | <kbd>J</kbd> or left click, on the ground or in midair |
-| Slide | <kbd>V</kbd> on the ground. The guard cannot hit you during the slide. |
-| Crouch | Hold <kbd>C</kbd> |
-| Dash | <kbd>X</kbd>. Attack during the dash for a rushing strike. |
+| Sword strike | Right click once for one swing, on the ground or in midair. Click again during the swing or within 0.22 seconds afterward to follow up. |
+| Roll | <kbd>C</kbd> on the ground. You evade attacks until the roll ends. |
+| Crouch | Hold <kbd>Ctrl</kbd> |
+| Dash | <kbd>V</kbd> |
+| Dash attack | <kbd>V</kbd> + right click, or right click during a dash |
 | Climb a ladder | <kbd>W</kbd> / <kbd>S</kbd> or <kbd>↑</kbd> / <kbd>↓</kbd> |
-| Catch a ledge | Hold toward the wall while falling. Press <kbd>Space</kbd> to climb or <kbd>C</kbd> to drop. |
+| Catch a ledge | Hold toward the wall while falling. Press <kbd>Space</kbd> to climb or <kbd>Ctrl</kbd> to drop. |
 | Restart the level | <kbd>R</kbd> |
 
-The courier starts with **5 HP**. Each guard has **3 HP**. A guard can cross a gap and turn between strikes. Slide through the blade, then move clear of the follow-up. Break line of sight to lose the patrol.
+Neil starts with **5 HP**. Regular guards have **3 HP**. They can cross gaps and turn during a swing. Break line of sight to lose a patrol.
 
-Falling into the water costs **1 HP**, even during a slide. You return to your last platform unless you lose your final hit point. In that case, the courier sinks and the level restarts.
+Look for **three gold shields** near the mill and bridge. These guards have **15 HP** and super armor. Your sword still hurts them, but it won’t interrupt their actions. If the third strike connects, it knocks Neil back and shakes the camera for 0.3 seconds.
+
+Falling into the water costs **1 HP**, even during a roll. You return to your last platform unless you lose your final hit point. In that case, Neil sinks and the level restarts.
 
 ## Gallery
 
@@ -63,6 +66,10 @@ Falling into the water costs **1 HP**, even during a slide. You return to your l
 ## Updates
 
 <!-- Add one English paragraph per game version here, newest first. -->
+
+### 0.1.2aaa · The white scarf
+
+Neil returns in the original hand-drawn style, now wearing a white scarf. Practice each swing on the target by the waterfall, then put two right clicks together for a combo. Guards move 30% slower and jump lower. Three armored guards at the mill and bridge can fight through your hits. Watch for the raised blade and roll through the third strike.
 
 ### 0.1.1aac · From the falls to the gate
 
@@ -82,12 +89,12 @@ The first playable build opened a route across eight stone terraces. A smooth ca
 <summary><strong>Scenes, animation and tuning</strong></summary>
 
 - [Player](player/player.tscn) uses `CharacterBody2D`. Adjust speed, acceleration, braking, gravity, coyote time and jump buffering in the Inspector.
-- [Courier animations](player/scarf.tres) contain 17 clips, including a separate drowning sequence. [Sword timing](player/player.gd) controls the active frames of each swing.
+- [Neil’s animations](player/neil.tres) contain 17 clips, including a separate drowning sequence. [Sword timing](player/player.gd) controls the active frames of each swing. Adjust the time between clicks on the [Combo component](player/combo.gd).
 - [Guard](combat/guard.tscn) exposes patrol radius, detection range and chase distance in the Inspector.
 - [Moonlit Canal](world/canal.tscn) brings together the characters, platforms, camera, scenery, rain and water. The waterline sits at world coordinate `Y = 619`.
 - [Terraces](world/terraces.tscn) contains an editable `TileMapLayer` with collision shapes. **Running [the terrain builder](world/build.gd) overwrites manual edits to this scene.**
 
-The original pixel courier and animation source are included. Run `node tools/animate.mjs` with Node.js 26 from the project root to regenerate the atlas. Animation reference by [Clembod](https://clembod.itch.io/). The reference sprite pack is not included.
+The playable character uses the original painted artwork and new movement poses. The earlier pixel-art experiment and its generator are archived for reference. Animation reference by [Clembod](https://clembod.itch.io/). The reference sprite pack is not included.
 
 </details>
 
@@ -101,7 +108,7 @@ godot --headless --fixed-fps 60 --script tests/movement.gd
 godot --headless --fixed-fps 60 --script tests/combat.gd
 ```
 
-The movement test crosses all 21 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, both combos, dodge timing, knockback, death, respawning and the fixed waterline.
+The movement test crosses all 23 terrain changes in both directions and checks coyote time, jump buffering, short jumps, ladders, ledge grabs and water damage. The combat test checks pursuit, retreat, click timing, dash attacks, rolls, super armor, the third strike, death and respawning.
 
 </details>
 
@@ -109,15 +116,15 @@ The movement test crosses all 21 terrain changes in both directions and checks c
 
 ## For playtesters
 
-**[Download the Windows x64 playtest · 0.1.1aac (ZIP, 51.4 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.1aac/In-the-Wake-of-Rain-0.1.1aac-Windows-x64.zip)**
+**[Download the Windows x64 playtest · 0.1.2aaa (ZIP, 55.7 MiB)](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/releases/download/v0.1.2aaa/In-the-Wake-of-Rain-0.1.2aaa-Windows-x64.zip)**
 
 Extract the entire ZIP, then run `InTheWakeOfRain.exe`. You can play without installing Godot or Steam.
 
-Try crossing the Moonlit Canal in both directions. Try crossing behind a guard during a wind-up, then try sliding through the same attack. Check that falling into the water costs exactly one hit point. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
+Try holding the right mouse button, then clicking twice on the practice target. You should see one strike followed by a separate two-hit combo. Roll through the final blow of an armored guard and check that the camera stays steady. If something goes wrong, [report it on GitHub](https://github.com/DavidKar1M-is/in-the-wake-of-rain-rougelike2D/issues/new) with your Windows version, the build number and the steps to reproduce it.
 
 <details>
 <summary>Verify the ZIP (SHA-256)</summary>
 
-`bda970382a91e0ca0baf680dc68524cb93bf8199f68caef2eb3219874252240e`
+`caff3cbfe287071637c81e2235d0f7cc7912413ba8b3c3ed9abd5fa6975ca931`
 
 </details>

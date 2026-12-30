@@ -5,7 +5,7 @@ const PIVOTS := [Vector2(223,420),Vector2(650,418),Vector2(1090,416),Vector2(146
 	Vector2(167,839),Vector2(628,842),Vector2(1085,850),Vector2(1534,849)]
 
 var sheet: Sprite2D
-var courier := Sprite2D.new()
+var neil := Sprite2D.new()
 var index := 0
 
 func _ready() -> void:
@@ -19,12 +19,12 @@ func _ready() -> void:
 			sheet.material = ShaderMaterial.new()
 			sheet.material.shader = preload("res://combat/blade.gdshader")
 		add_child(sheet)
-	courier.texture = preload("res://art/swing.png")
-	courier.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	courier.region_enabled = true
-	courier.centered = false
-	courier.scale = Vector2(0.325,0.325)
-	add_child(courier)
+	neil.texture = preload("res://art/swing.png")
+	neil.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	neil.region_enabled = true
+	neil.centered = false
+	neil.scale = Vector2(0.325,0.325)
+	add_child(neil)
 
 func pose(frame: int, direction: int) -> void:
 	visible = true
@@ -36,14 +36,14 @@ func pose(frame: int, direction: int) -> void:
 		sheet.visible = knight or frame in [3,4]
 		if knight:
 			sheet.material = null
-	courier.visible = not knight
+	neil.visible = not knight
 	var corner := Vector2((frame % 4) * 444, 445 if frame >= 4 else 0)
-	courier.region_rect = Rect2(corner,Vector2(442,442))
-	courier.position = (corner - PIVOTS[frame]) * courier.scale
+	neil.region_rect = Rect2(corner,Vector2(442,442))
+	neil.position = (corner - PIVOTS[frame]) * neil.scale
 	queue_redraw()
 
 func _draw() -> void:
-	if index in [3,4] and courier.visible:
+	if index in [3,4] and neil.visible:
 		for i in 24:
 			var a := deg_to_rad((3 if index == 3 else 32) - i * 3.7)
 			draw_arc(Vector2(26,-59), 74-i*0.45,a-0.085,a+0.01,4,

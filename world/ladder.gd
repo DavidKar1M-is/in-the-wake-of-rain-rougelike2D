@@ -1,4 +1,5 @@
 @tool
+class_name CanalLadder
 extends Node2D
 
 @export var height := 192

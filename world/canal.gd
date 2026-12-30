@@ -1,16 +1,20 @@
 extends Node2D
 
-@onready var player := $Player
+@onready var player: NeilPlayer = $Neil
 @onready var camera: Camera2D = $Camera2D
 @onready var panorama: Sprite2D = $Sky/Panorama
 @onready var start: Vector2 = player.position
 @onready var checkpoint := start
 @onready var width: float = $Terraces.get_used_rect().end.x * 96
 
+@export var finisher_shake_duration := 0.3
+var shake_remaining := 0.0
 var shake := 0.0
 var freeze := 0.0
 
 func _ready() -> void:
+	player.finishing_blow.connect(_heavy_impact)
+	$PracticeDummy.impact.connect(_impact)
 	for fighter in get_tree().get_nodes_in_group("guards") + [player]:
 		fighter.impact.connect(_impact)
 
@@ -70,7 +74,10 @@ func _target() -> Vector2:
 		clampf(player.position.y * 0.32 + 176, 244, 360))
 
 func _process(delta: float) -> void:
+	shake_remaining = maxf(0,shake_remaining-delta)
 	shake = maxf(0,shake - delta * 36)
+	if shake_remaining > 0:
+		shake = maxf(shake,5.0*shake_remaining/maxf(finisher_shake_duration,0.001))
 	camera.offset = Vector2.from_angle(randf() * TAU) * shake
 	panorama.position.y = 360 - camera.get_screen_center_position().y - 155
 	var progress := (camera.get_screen_center_position().x - 640) / (width - 1280)
@@ -81,6 +88,9 @@ func _set_frozen(active: bool) -> void:
 	for fighter in get_tree().get_nodes_in_group("guards") + [player]:
 		fighter.set_physics_process(not active)
 		fighter.sprite.speed_scale = 0 if active else 1
+
+func _heavy_impact() -> void:
+	shake_remaining = finisher_shake_duration
 
 func _impact(point: Vector2, direction: int) -> void:
 	shake = 4.5

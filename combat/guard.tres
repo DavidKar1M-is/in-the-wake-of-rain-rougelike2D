@@ -4,6 +4,8 @@
 
 [ext_resource type="Texture2D" path="res://art/guard_combo.png" id="2"]
 
+[ext_resource type="Texture2D" path="res://art/guard_finisher.png" id="3"]
+
 [sub_resource type="AtlasTexture" id="g4"]
 atlas = ExtResource("1")
 region = Rect2(0, 450, 390, 437)
@@ -100,8 +102,59 @@ region = Rect2(1336, 445, 438, 442)
 margin = Rect2(140, 20, 262, 58)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="a0"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 724, 362)
+margin = Rect2(55, 85, 126, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="a1"]
+atlas = ExtResource("3")
+region = Rect2(724, 0, 724, 362)
+margin = Rect2(64, 84, 126, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="a2"]
+atlas = ExtResource("3")
+region = Rect2(1448, 0, 724, 362)
+margin = Rect2(69, 83, 126, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="a3"]
+atlas = ExtResource("3")
+region = Rect2(0, 362, 724, 362)
+margin = Rect2(86, 87, 126, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="a4"]
+atlas = ExtResource("3")
+region = Rect2(724, 362, 724, 362)
+margin = Rect2(128, 90, 126, 138)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="a5"]
+atlas = ExtResource("3")
+region = Rect2(1448, 362, 724, 362)
+margin = Rect2(65, 89, 126, 138)
+filter_clip = true
+
 [resource]
-animations = [{"name": &"cleave", "speed": 16.0, "loop": 0, "frames": [{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("c0")},{"duration":1.0,"texture":SubResource("c0")},{"duration":1.0,"texture":SubResource("c1")},{"duration":1.0,"texture":SubResource("c1")},{"duration":1.0,"texture":SubResource("c1")},{"duration":1.0,"texture":SubResource("c2")},{"duration":1.0,"texture":SubResource("c3")},{"duration":1.0,"texture":SubResource("c3")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("g4")},{"duration":1.0,"texture":SubResource("g4")},{"duration":1.0,"texture":SubResource("g4")},{"duration":1.0,"texture":SubResource("g5")},{"duration":1.0,"texture":SubResource("g5")},{"duration":1.0,"texture":SubResource("g5")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("g0")}]},
+animations = [{
+"name": &"finisher", "speed": 16.0, "loop": 0,
+"frames": [{"texture": SubResource("a0"), "duration": 1.0},
+{"texture": SubResource("a0"), "duration": 1.0},
+{"texture": SubResource("a1"), "duration": 1.0},
+{"texture": SubResource("a1"), "duration": 1.0},
+{"texture": SubResource("a2"), "duration": 1.0},
+{"texture": SubResource("a2"), "duration": 1.0},
+{"texture": SubResource("a3"), "duration": 1.0},
+{"texture": SubResource("a4"), "duration": 1.0},
+{"texture": SubResource("a4"), "duration": 1.0},
+{"texture": SubResource("a5"), "duration": 1.0},
+{"texture": SubResource("a5"), "duration": 1.0},
+{"texture": SubResource("a5"), "duration": 1.0}]
+},
+{"name": &"cleave", "speed": 16.0, "loop": 0, "frames": [{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("c0")},{"duration":1.0,"texture":SubResource("c0")},{"duration":1.0,"texture":SubResource("c1")},{"duration":1.0,"texture":SubResource("c1")},{"duration":1.0,"texture":SubResource("c1")},{"duration":1.0,"texture":SubResource("c2")},{"duration":1.0,"texture":SubResource("c3")},{"duration":1.0,"texture":SubResource("c3")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("g4")},{"duration":1.0,"texture":SubResource("g4")},{"duration":1.0,"texture":SubResource("g4")},{"duration":1.0,"texture":SubResource("g5")},{"duration":1.0,"texture":SubResource("g5")},{"duration":1.0,"texture":SubResource("g5")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("g0")}]},
 {"name": &"sweep", "speed": 16.0, "loop": 0, "frames": [{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c5")},{"duration":1.0,"texture":SubResource("c5")},{"duration":1.0,"texture":SubResource("c5")},{"duration":1.0,"texture":SubResource("c3")},{"duration":1.0,"texture":SubResource("c3")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c4")},{"duration":1.0,"texture":SubResource("c6")},{"duration":1.0,"texture":SubResource("c6")},{"duration":1.0,"texture":SubResource("c6")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("c7")},{"duration":1.0,"texture":SubResource("g0")},{"duration":1.0,"texture":SubResource("g0")}]},
 {
 "frames": [{
