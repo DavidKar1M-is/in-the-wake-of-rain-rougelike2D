@@ -17,6 +17,8 @@
 [ext_resource type="Script" path="res://world/stone.gd" id="ground"]
 [ext_resource type="Script" path="res://world/death_card.gd" id="death"]
 
+[ext_resource type="Script" path="res://world/pause.gd" id="pause"]
+
 [sub_resource type="ShaderMaterial" id="water"]
 shader = ExtResource("6")
 
@@ -155,3 +157,8 @@ script = ExtResource("13")
 [node name="Ladder2" type="Node2D" parent="." groups=["ladders"]]
 position = Vector2(13696,384)
 script = ExtResource("13")
+
+[node name="Pause" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 20
+script = ExtResource("pause")

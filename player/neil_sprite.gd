@@ -78,9 +78,7 @@ func _align() -> void:
 	scale = Vector2.ONE * ratio
 	base_y = (item.get_height() * 0.5 - pivot) * ratio
 	grounded_pose = false
-	if animation in [&"edge_idle", &"edge_grab"]:
-		base_y -= 3
-	elif animation not in [&"jump", &"fall", &"up_to_fall", &"wall_slide", &"ladder_grab", &"drown"]:
+	if animation not in [&"edge_idle", &"edge_grab", &"wall_off", &"jump", &"fall", &"up_to_fall", &"wall_slide", &"ladder_grab", &"drown"]:
 		grounded_pose = true
 		base_y += sole_overlap
 	_match_ground()

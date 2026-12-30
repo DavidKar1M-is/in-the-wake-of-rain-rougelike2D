@@ -1,130 +1,106 @@
 [gd_resource type="SpriteFrames" format=3 uid="uid://bc536gh8oi5k4"]
 
 [ext_resource type="Texture2D" uid="uid://ign5c0dage66" path="res://art/neil.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://cwsci7dj1q76y" path="res://art/neil_blade.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://5y6ux6cevx0x" path="res://art/neil_moves.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bqsu6d1r67sa0" path="res://art/neil_low.png" id="4"]
 
-[ext_resource type="Texture2D" path="res://art/neil_blade.png" id="2"]
-[ext_resource type="Texture2D" path="res://art/neil_moves.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/neil_traversal.png" id="motion"]
 
-[ext_resource type="Texture2D" path="res://art/neil_low.png" id="4"]
-
-[sub_resource type="AtlasTexture" id="low0"]
-atlas = ExtResource("4")
-region = Rect2(0, 0, 442, 442)
-margin = Rect2(51, 33, 118, 58)
+[sub_resource type="AtlasTexture" id="motion0"]
+atlas = ExtResource("motion")
+region = Rect2(0, 0, 314, 314)
+margin = Rect2(85, 85, 186, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low1"]
-atlas = ExtResource("4")
-region = Rect2(444, 0, 442, 442)
-margin = Rect2(46, 32, 118, 58)
+[sub_resource type="AtlasTexture" id="motion1"]
+atlas = ExtResource("motion")
+region = Rect2(314, 0, 313, 314)
+margin = Rect2(87, 89, 187, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low2"]
-atlas = ExtResource("4")
-region = Rect2(888, 0, 442, 442)
-margin = Rect2(44, 30, 118, 58)
+[sub_resource type="AtlasTexture" id="motion2"]
+atlas = ExtResource("motion")
+region = Rect2(627, 0, 314, 314)
+margin = Rect2(93, 105, 186, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low3"]
-atlas = ExtResource("4")
-region = Rect2(1332, 0, 442, 442)
-margin = Rect2(54, 30, 118, 58)
+[sub_resource type="AtlasTexture" id="motion3"]
+atlas = ExtResource("motion")
+region = Rect2(941, 0, 313, 314)
+margin = Rect2(91, 93, 187, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low4"]
-atlas = ExtResource("4")
-region = Rect2(0, 445, 442, 442)
-margin = Rect2(59, 34, 118, 58)
+[sub_resource type="AtlasTexture" id="motion4"]
+atlas = ExtResource("motion")
+region = Rect2(0, 314, 314, 313)
+margin = Rect2(81, 104, 186, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low5"]
-atlas = ExtResource("4")
-region = Rect2(444, 445, 442, 442)
-margin = Rect2(50, 34, 118, 58)
+[sub_resource type="AtlasTexture" id="motion5"]
+atlas = ExtResource("motion")
+region = Rect2(314, 314, 313, 313)
+margin = Rect2(92, 114, 187, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low6"]
-atlas = ExtResource("4")
-region = Rect2(888, 445, 442, 442)
-margin = Rect2(52, 34, 118, 58)
+[sub_resource type="AtlasTexture" id="motion6"]
+atlas = ExtResource("motion")
+region = Rect2(627, 314, 314, 313)
+margin = Rect2(87, 108, 186, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="low7"]
-atlas = ExtResource("4")
-region = Rect2(1332, 445, 442, 442)
-margin = Rect2(55, 37, 118, 58)
+[sub_resource type="AtlasTexture" id="motion7"]
+atlas = ExtResource("motion")
+region = Rect2(941, 314, 313, 313)
+margin = Rect2(76, 82, 187, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f3"]
-atlas = ExtResource("1")
-region = Rect2(1086, 0, 361, 355)
-margin = Rect2(76, 34, 159, 65)
+[sub_resource type="AtlasTexture" id="motion8"]
+atlas = ExtResource("motion")
+region = Rect2(0, 627, 314, 314)
+margin = Rect2(68, 121, 186, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f0"]
-atlas = ExtResource("1")
-region = Rect2(0, 0, 362, 355)
-margin = Rect2(44, 31, 158, 65)
+[sub_resource type="AtlasTexture" id="motion9"]
+atlas = ExtResource("motion")
+region = Rect2(314, 627, 313, 314)
+margin = Rect2(76, 111, 187, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f1"]
-atlas = ExtResource("1")
-region = Rect2(362, 0, 362, 355)
-margin = Rect2(44, 31, 158, 65)
+[sub_resource type="AtlasTexture" id="motion10"]
+atlas = ExtResource("motion")
+region = Rect2(627, 627, 314, 314)
+margin = Rect2(70, 89, 186, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f2"]
-atlas = ExtResource("1")
-region = Rect2(724, 0, 362, 355)
-margin = Rect2(69, 59, 158, 65)
+[sub_resource type="AtlasTexture" id="motion11"]
+atlas = ExtResource("motion")
+region = Rect2(941, 627, 313, 314)
+margin = Rect2(73, 84, 187, 186)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f4"]
-atlas = ExtResource("1")
-region = Rect2(0, 355, 362, 375)
-margin = Rect2(69, 46, 158, 45)
+[sub_resource type="AtlasTexture" id="motion12"]
+atlas = ExtResource("motion")
+region = Rect2(0, 941, 314, 313)
+margin = Rect2(90, 77, 186, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f5"]
-atlas = ExtResource("1")
-region = Rect2(362, 355, 362, 375)
-margin = Rect2(62, 26, 158, 45)
+[sub_resource type="AtlasTexture" id="motion13"]
+atlas = ExtResource("motion")
+region = Rect2(314, 941, 313, 313)
+margin = Rect2(104, 102, 187, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f6"]
-atlas = ExtResource("1")
-region = Rect2(724, 355, 362, 375)
-margin = Rect2(74, 28, 158, 45)
+[sub_resource type="AtlasTexture" id="motion14"]
+atlas = ExtResource("motion")
+region = Rect2(627, 941, 314, 313)
+margin = Rect2(78, 87, 186, 187)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="f7"]
-atlas = ExtResource("1")
-region = Rect2(1086, 355, 361, 375)
-margin = Rect2(49, 31, 159, 45)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="f8"]
-atlas = ExtResource("1")
-region = Rect2(0, 730, 362, 332)
-margin = Rect2(72, 49, 158, 88)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="f9"]
-atlas = ExtResource("1")
-region = Rect2(362, 730, 362, 332)
-margin = Rect2(72, 39, 158, 88)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="f10"]
-atlas = ExtResource("1")
-region = Rect2(724, 730, 362, 332)
-margin = Rect2(73, 40, 158, 88)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="f11"]
-atlas = ExtResource("1")
-region = Rect2(1086, 730, 361, 332)
-margin = Rect2(48, 41, 159, 88)
+[sub_resource type="AtlasTexture" id="motion15"]
+atlas = ExtResource("motion")
+region = Rect2(941, 941, 313, 313)
+margin = Rect2(108, 84, 187, 187)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="s0"]
@@ -163,6 +139,48 @@ region = Rect2(444, 445, 442, 442)
 margin = Rect2(176, 48, 278, 78)
 filter_clip = true
 
+[sub_resource type="AtlasTexture" id="low3"]
+atlas = ExtResource("4")
+region = Rect2(1332, 0, 442, 442)
+margin = Rect2(54, 30, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low7"]
+atlas = ExtResource("4")
+region = Rect2(1332, 445, 442, 442)
+margin = Rect2(55, 37, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low0"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 442, 442)
+margin = Rect2(51, 33, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f5"]
+atlas = ExtResource("1")
+region = Rect2(362, 355, 362, 375)
+margin = Rect2(62, 26, 158, 45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m14"]
+atlas = ExtResource("3")
+region = Rect2(630, 930, 297, 324)
+margin = Rect2(77, 70, 163, 108)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f6"]
+atlas = ExtResource("1")
+region = Rect2(724, 355, 362, 375)
+margin = Rect2(74, 28, 158, 45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f7"]
+atlas = ExtResource("1")
+region = Rect2(1086, 355, 361, 375)
+margin = Rect2(49, 31, 159, 45)
+filter_clip = true
+
 [sub_resource type="AtlasTexture" id="s6"]
 atlas = ExtResource("2")
 region = Rect2(888, 445, 442, 442)
@@ -173,54 +191,6 @@ filter_clip = true
 atlas = ExtResource("2")
 region = Rect2(1332, 445, 442, 442)
 margin = Rect2(158, 41, 278, 78)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m0"]
-atlas = ExtResource("3")
-region = Rect2(0, 0, 315, 315)
-margin = Rect2(65, 73, 145, 117)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m1"]
-atlas = ExtResource("3")
-region = Rect2(315, 0, 315, 315)
-margin = Rect2(80, 72, 145, 117)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m2"]
-atlas = ExtResource("3")
-region = Rect2(630, 0, 297, 315)
-margin = Rect2(62, 81, 163, 117)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m3"]
-atlas = ExtResource("3")
-region = Rect2(927, 0, 327, 315)
-margin = Rect2(63, 93, 133, 117)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m4"]
-atlas = ExtResource("3")
-region = Rect2(0, 315, 315, 325)
-margin = Rect2(51, 43, 145, 107)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m5"]
-atlas = ExtResource("3")
-region = Rect2(315, 315, 315, 325)
-margin = Rect2(64, 91, 145, 107)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m6"]
-atlas = ExtResource("3")
-region = Rect2(630, 315, 297, 325)
-margin = Rect2(72, 48, 163, 107)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="m7"]
-atlas = ExtResource("3")
-region = Rect2(927, 315, 327, 325)
-margin = Rect2(52, 48, 133, 107)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="m8"]
@@ -259,10 +229,136 @@ region = Rect2(315, 930, 315, 324)
 margin = Rect2(61, 66, 145, 108)
 filter_clip = true
 
-[sub_resource type="AtlasTexture" id="m14"]
+[sub_resource type="AtlasTexture" id="m4"]
 atlas = ExtResource("3")
-region = Rect2(630, 930, 297, 324)
-margin = Rect2(77, 70, 163, 108)
+region = Rect2(0, 315, 315, 325)
+margin = Rect2(51, 43, 145, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m5"]
+atlas = ExtResource("3")
+region = Rect2(315, 315, 315, 325)
+margin = Rect2(64, 91, 145, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f3"]
+atlas = ExtResource("1")
+region = Rect2(1086, 0, 361, 355)
+margin = Rect2(76, 34, 159, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low2"]
+atlas = ExtResource("4")
+region = Rect2(888, 0, 442, 442)
+margin = Rect2(44, 30, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f0"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 362, 355)
+margin = Rect2(44, 31, 158, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f1"]
+atlas = ExtResource("1")
+region = Rect2(362, 0, 362, 355)
+margin = Rect2(44, 31, 158, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f2"]
+atlas = ExtResource("1")
+region = Rect2(724, 0, 362, 355)
+margin = Rect2(69, 59, 158, 65)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m6"]
+atlas = ExtResource("3")
+region = Rect2(630, 315, 297, 325)
+margin = Rect2(72, 48, 163, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m7"]
+atlas = ExtResource("3")
+region = Rect2(927, 315, 327, 325)
+margin = Rect2(52, 48, 133, 107)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f4"]
+atlas = ExtResource("1")
+region = Rect2(0, 355, 362, 375)
+margin = Rect2(69, 46, 158, 45)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f8"]
+atlas = ExtResource("1")
+region = Rect2(0, 730, 362, 332)
+margin = Rect2(72, 49, 158, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f9"]
+atlas = ExtResource("1")
+region = Rect2(362, 730, 362, 332)
+margin = Rect2(72, 39, 158, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f10"]
+atlas = ExtResource("1")
+region = Rect2(724, 730, 362, 332)
+margin = Rect2(73, 40, 158, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="f11"]
+atlas = ExtResource("1")
+region = Rect2(1086, 730, 361, 332)
+margin = Rect2(48, 41, 159, 88)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m1"]
+atlas = ExtResource("3")
+region = Rect2(315, 0, 315, 315)
+margin = Rect2(80, 72, 145, 117)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m2"]
+atlas = ExtResource("3")
+region = Rect2(630, 0, 297, 315)
+margin = Rect2(62, 81, 163, 117)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m3"]
+atlas = ExtResource("3")
+region = Rect2(927, 0, 327, 315)
+margin = Rect2(63, 93, 133, 117)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="m0"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 315, 315)
+margin = Rect2(65, 73, 145, 117)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low1"]
+atlas = ExtResource("4")
+region = Rect2(444, 0, 442, 442)
+margin = Rect2(46, 32, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low5"]
+atlas = ExtResource("4")
+region = Rect2(444, 445, 442, 442)
+margin = Rect2(50, 34, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low4"]
+atlas = ExtResource("4")
+region = Rect2(0, 445, 442, 442)
+margin = Rect2(59, 34, 118, 58)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="low6"]
+atlas = ExtResource("4")
+region = Rect2(888, 445, 442, 442)
+margin = Rect2(52, 34, 118, 58)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="m15"]
@@ -273,202 +369,556 @@ filter_clip = true
 
 [resource]
 animations = [{
-"name": &"sneak", "speed": 8.0, "loop": 1,
-"frames": [{"texture": SubResource("low1"), "duration": 1.0},
-{"texture": SubResource("low2"), "duration": 1.0},
-{"texture": SubResource("low3"), "duration": 1.0},
-{"texture": SubResource("low5"), "duration": 1.0},
-{"texture": SubResource("low4"), "duration": 1.0},
-{"texture": SubResource("low6"), "duration": 1.0},
-{"texture": SubResource("low7"), "duration": 1.0},
-{"texture": SubResource("low0"), "duration": 1.0}]
-},
-{
-"name": &"parry", "speed": 18.0, "loop": 0,
-"frames": [{"texture": SubResource("s0"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s6"), "duration": 1.0},
-{"texture": SubResource("s0"), "duration": 1.0}]
-},
-{
-"name": &"recovery", "speed": 18.0, "loop": 0,
-"frames": [{"texture": SubResource("s5"), "duration": 1.0},
-{"texture": SubResource("s6"), "duration": 1.0},
-{"texture": SubResource("s6"), "duration": 1.0},
-{"texture": SubResource("s7"), "duration": 1.0},
-{"texture": SubResource("s0"), "duration": 1.0}]
-},
-{
-"name": &"get_up", "speed": 14.0, "loop": 0,
-"frames": [{"texture": SubResource("m9"), "duration": 1.0},
-{"texture": SubResource("m9"), "duration": 1.0},
-{"texture": SubResource("low0"), "duration": 1.0},
-{"texture": SubResource("low2"), "duration": 1.0},
-{"texture": SubResource("s6"), "duration": 1.0},
-{"texture": SubResource("s7"), "duration": 1.0}]
-},
-{
-"name": &"idle", "speed": 6.0, "loop": 1,
-"frames": [{"texture": SubResource("f0"), "duration": 1.0},
-{"texture": SubResource("f0"), "duration": 1.0},
-{"texture": SubResource("f0"), "duration": 1.0},
-{"texture": SubResource("f0"), "duration": 1.0},
-{"texture": SubResource("f1"), "duration": 1.0},
-{"texture": SubResource("f0"), "duration": 1.0}]
-},
-{
-"name": &"run", "speed": 14.0, "loop": 1,
-"frames": [{"texture": SubResource("f4"), "duration": 1.0},
-{"texture": SubResource("f5"), "duration": 1.0},
-{"texture": SubResource("f6"), "duration": 1.0},
-{"texture": SubResource("f7"), "duration": 1.0},
-{"texture": SubResource("f8"), "duration": 1.0},
-{"texture": SubResource("f9"), "duration": 1.0},
-{"texture": SubResource("f10"), "duration": 1.0},
-{"texture": SubResource("f11"), "duration": 1.0}]
-},
-{
-"name": &"jump", "speed": 10.0, "loop": 0,
-"frames": [{"texture": SubResource("f7"), "duration": 1.0},
-{"texture": SubResource("f2"), "duration": 1.0},
-{"texture": SubResource("f2"), "duration": 1.0}]
-},
-{
-"name": &"up_to_fall", "speed": 14.0, "loop": 0,
-"frames": [{"texture": SubResource("f2"), "duration": 1.0},
-{"texture": SubResource("f3"), "duration": 1.0}]
-},
-{
-"name": &"fall", "speed": 9.0, "loop": 1,
-"frames": [{"texture": SubResource("f3"), "duration": 1.0},
-{"texture": SubResource("f3"), "duration": 1.0},
-{"texture": SubResource("f3"), "duration": 1.0}]
-},
-{
-"name": &"attack", "speed": 15.0, "loop": 0,
-"frames": [{"texture": SubResource("s0"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s2"), "duration": 1.0},
-{"texture": SubResource("s3"), "duration": 1.0},
-{"texture": SubResource("s4"), "duration": 1.0},
-{"texture": SubResource("s5"), "duration": 1.0},
-{"texture": SubResource("s5"), "duration": 1.0},
-{"texture": SubResource("s4"), "duration": 1.0},
-{"texture": SubResource("s3"), "duration": 1.0},
-{"texture": SubResource("s4"), "duration": 1.0},
-{"texture": SubResource("s5"), "duration": 1.0},
-{"texture": SubResource("s5"), "duration": 1.0}]
-},
-{
-"name": &"dash_attack", "speed": 20.0, "loop": 0,
-"frames": [{"texture": SubResource("s0"), "duration": 1.0},
-{"texture": SubResource("s1"), "duration": 1.0},
-{"texture": SubResource("s2"), "duration": 1.0},
-{"texture": SubResource("s3"), "duration": 1.0},
-{"texture": SubResource("s3"), "duration": 1.0},
-{"texture": SubResource("s4"), "duration": 1.0},
-{"texture": SubResource("s4"), "duration": 1.0},
-{"texture": SubResource("s5"), "duration": 1.0},
-{"texture": SubResource("s6"), "duration": 1.0},
-{"texture": SubResource("s7"), "duration": 1.0}]
-},
-{
-"name": &"dash", "speed": 28.0, "loop": 0,
-"frames": [{"texture": SubResource("f5"), "duration": 1.0},
-{"texture": SubResource("m14"), "duration": 1.0},
-{"texture": SubResource("m14"), "duration": 1.0},
-{"texture": SubResource("m14"), "duration": 1.0},
-{"texture": SubResource("m14"), "duration": 1.0},
-{"texture": SubResource("f6"), "duration": 1.0},
-{"texture": SubResource("f7"), "duration": 1.0}]
-},
-{
-"name": &"slide", "speed": 15.0, "loop": 0,
-"frames": [{"texture": SubResource("m1"), "duration": 1.0},
-{"texture": SubResource("m2"), "duration": 1.0},
-{"texture": SubResource("m3"), "duration": 1.0},
-{"texture": SubResource("m0"), "duration": 1.0},
-{"texture": SubResource("m1"), "duration": 1.0}]
-},
-{
-"name": &"crouch", "speed": 15.0, "loop": 0,
-"frames": [{"texture": SubResource("low3"), "duration": 1.0},
-{"texture": SubResource("low7"), "duration": 1.0},
-{"texture": SubResource("low0"), "duration": 1.0},
-{"texture": SubResource("low0"), "duration": 1.0},
-{"texture": SubResource("low0"), "duration": 1.0},
-{"texture": SubResource("low3"), "duration": 1.0}]
-},
-{
-"name": &"edge_grab", "speed": 22.0, "loop": 0,
-"frames": [{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m5"), "duration": 1.0},
-{"texture": SubResource("m5"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0}]
-},
-{
-"name": &"edge_idle", "speed": 6.0, "loop": 1,
-"frames": [{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0},
-{"texture": SubResource("m4"), "duration": 1.0}]
-},
-{
-"name": &"wall_slide", "speed": 9.0, "loop": 1,
-"frames": [{"texture": SubResource("m15"), "duration": 1.0},
-{"texture": SubResource("m15"), "duration": 1.0},
-{"texture": SubResource("m15"), "duration": 1.0}]
-},
-{
-"name": &"ladder_grab", "speed": 10.0, "loop": 1,
-"frames": [{"texture": SubResource("m6"), "duration": 1.0},
-{"texture": SubResource("m6"), "duration": 1.0},
-{"texture": SubResource("m6"), "duration": 1.0},
-{"texture": SubResource("m7"), "duration": 1.0},
-{"texture": SubResource("m7"), "duration": 1.0},
-{"texture": SubResource("m7"), "duration": 1.0},
-{"texture": SubResource("m7"), "duration": 1.0},
-{"texture": SubResource("m6"), "duration": 1.0}]
-},
-{
-"name": &"hurt", "speed": 20.0, "loop": 0,
-"frames": [{"texture": SubResource("m8"), "duration": 1.0},
-{"texture": SubResource("m8"), "duration": 1.0},
-{"texture": SubResource("m9"), "duration": 1.0},
-{"texture": SubResource("m8"), "duration": 1.0}]
-},
-{
-"name": &"death", "speed": 12.0, "loop": 0,
-"frames": [{"texture": SubResource("m8"), "duration": 1.0},
-{"texture": SubResource("m8"), "duration": 1.0},
-{"texture": SubResource("m9"), "duration": 1.0},
-{"texture": SubResource("m9"), "duration": 1.0},
-{"texture": SubResource("m10"), "duration": 1.0},
-{"texture": SubResource("m10"), "duration": 1.0},
-{"texture": SubResource("m11"), "duration": 1.0},
-{"texture": SubResource("m11"), "duration": 1.0},
-{"texture": SubResource("m11"), "duration": 1.0},
-{"texture": SubResource("m11"), "duration": 1.0},
-{"texture": SubResource("m11"), "duration": 1.0}]
-},
-{
-"name": &"drown", "speed": 10.0, "loop": 0,
-"frames": [{"texture": SubResource("m12"), "duration": 1.0},
-{"texture": SubResource("m12"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0},
-{"texture": SubResource("m12"), "duration": 1.0},
-{"texture": SubResource("m12"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0},
-{"texture": SubResource("m12"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0},
-{"texture": SubResource("m13"), "duration": 1.0}]
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("s3")
+}, {
+"duration": 1.0,
+"texture": SubResource("s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("s3")
+}, {
+"duration": 1.0,
+"texture": SubResource("s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("s5")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("low3")
+}, {
+"duration": 1.0,
+"texture": SubResource("low7")
+}, {
+"duration": 1.0,
+"texture": SubResource("low0")
+}, {
+"duration": 1.0,
+"texture": SubResource("low0")
+}, {
+"duration": 1.0,
+"texture": SubResource("low0")
+}, {
+"duration": 1.0,
+"texture": SubResource("low3")
+}],
+"loop": 0,
+"name": &"crouch",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("m14")
+}, {
+"duration": 1.0,
+"texture": SubResource("m14")
+}, {
+"duration": 1.0,
+"texture": SubResource("m14")
+}, {
+"duration": 1.0,
+"texture": SubResource("m14")
+}, {
+"duration": 1.0,
+"texture": SubResource("f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f7")
+}],
+"loop": 0,
+"name": &"dash",
+"speed": 28.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("s3")
+}, {
+"duration": 1.0,
+"texture": SubResource("s3")
+}, {
+"duration": 1.0,
+"texture": SubResource("s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("s4")
+}, {
+"duration": 1.0,
+"texture": SubResource("s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("s6")
+}, {
+"duration": 1.0,
+"texture": SubResource("s7")
+}],
+"loop": 0,
+"name": &"dash_attack",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("m9")
+}, {
+"duration": 1.0,
+"texture": SubResource("m9")
+}, {
+"duration": 1.0,
+"texture": SubResource("m10")
+}, {
+"duration": 1.0,
+"texture": SubResource("m10")
+}, {
+"duration": 1.0,
+"texture": SubResource("m11")
+}, {
+"duration": 1.0,
+"texture": SubResource("m11")
+}, {
+"duration": 1.0,
+"texture": SubResource("m11")
+}, {
+"duration": 1.0,
+"texture": SubResource("m11")
+}, {
+"duration": 1.0,
+"texture": SubResource("m11")
+}],
+"loop": 0,
+"name": &"death",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("m12")
+}, {
+"duration": 1.0,
+"texture": SubResource("m12")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}, {
+"duration": 1.0,
+"texture": SubResource("m12")
+}, {
+"duration": 1.0,
+"texture": SubResource("m12")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}, {
+"duration": 1.0,
+"texture": SubResource("m12")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}, {
+"duration": 1.0,
+"texture": SubResource("m13")
+}],
+"loop": 0,
+"name": &"drown",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motion8")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion9")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion10")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion9")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion8")
+}],
+"loop": 0,
+"name": &"edge_grab",
+"speed": 22.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motion8")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion8")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion9")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion9")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion9")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion8")
+}],
+"loop": 1,
+"name": &"edge_idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}],
+"loop": 1,
+"name": &"fall",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("m9")
+}, {
+"duration": 1.0,
+"texture": SubResource("m9")
+}, {
+"duration": 1.0,
+"texture": SubResource("low0")
+}, {
+"duration": 1.0,
+"texture": SubResource("low2")
+}, {
+"duration": 1.0,
+"texture": SubResource("s6")
+}, {
+"duration": 1.0,
+"texture": SubResource("s7")
+}],
+"loop": 0,
+"name": &"get_up",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("m8")
+}, {
+"duration": 1.0,
+"texture": SubResource("m9")
+}, {
+"duration": 1.0,
+"texture": SubResource("m8")
+}],
+"loop": 0,
+"name": &"hurt",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("f0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f2")
+}],
+"loop": 0,
+"name": &"jump",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("m6")
+}, {
+"duration": 1.0,
+"texture": SubResource("m6")
+}, {
+"duration": 1.0,
+"texture": SubResource("m6")
+}, {
+"duration": 1.0,
+"texture": SubResource("m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("m7")
+}, {
+"duration": 1.0,
+"texture": SubResource("m6")
+}],
+"loop": 1,
+"name": &"ladder_grab",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("s0")
+}, {
+"duration": 1.0,
+"texture": SubResource("s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("s6")
+}, {
+"duration": 1.0,
+"texture": SubResource("s0")
+}],
+"loop": 0,
+"name": &"parry",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("s5")
+}, {
+"duration": 1.0,
+"texture": SubResource("s6")
+}, {
+"duration": 1.0,
+"texture": SubResource("s6")
+}, {
+"duration": 1.0,
+"texture": SubResource("s7")
+}, {
+"duration": 1.0,
+"texture": SubResource("s0")
+}],
+"loop": 0,
+"name": &"recovery",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f4")
+}, {
+"duration": 1.0,
+"texture": SubResource("f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("f6")
+}, {
+"duration": 1.0,
+"texture": SubResource("f7")
+}, {
+"duration": 1.0,
+"texture": SubResource("f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("f9")
+}, {
+"duration": 1.0,
+"texture": SubResource("f10")
+}, {
+"duration": 1.0,
+"texture": SubResource("f11")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motion0")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion1")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion2")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion3")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion4")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion5")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion6")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion7")
+}],
+"loop": 0,
+"name": &"slide",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("low1")
+}, {
+"duration": 1.0,
+"texture": SubResource("low2")
+}, {
+"duration": 1.0,
+"texture": SubResource("low3")
+}, {
+"duration": 1.0,
+"texture": SubResource("low5")
+}, {
+"duration": 1.0,
+"texture": SubResource("low4")
+}, {
+"duration": 1.0,
+"texture": SubResource("low6")
+}, {
+"duration": 1.0,
+"texture": SubResource("low7")
+}, {
+"duration": 1.0,
+"texture": SubResource("low0")
+}],
+"loop": 1,
+"name": &"sneak",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("f3")
+}],
+"loop": 0,
+"name": &"up_to_fall",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motion10")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion11")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion10")
+}],
+"loop": 1,
+"name": &"wall_slide",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motion12")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion13")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion13")
+}],
+"loop": 0,
+"name": &"wall_off",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("motion14")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion15")
+}, {
+"duration": 1.0,
+"texture": SubResource("motion15")
+}],
+"loop": 0,
+"name": &"brake",
+"speed": 15.0
 }]

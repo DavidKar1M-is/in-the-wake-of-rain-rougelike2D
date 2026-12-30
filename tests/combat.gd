@@ -115,7 +115,7 @@ func _initialize() -> void:
 		hero.take_hit(1)
 		check(hero.hp==5,"slide immune %d"%i)
 		await ticks(1)
-	check(hero.action==&"slide" and hero.sprite.frame==4,"final dodge frame")
+	check(hero.action==&"slide" and hero.sprite.frame==7,"final dodge frame")
 	await ticks(1)
 	check(hero.action!=&"slide","dodge ended")
 	hero.take_hit(1)

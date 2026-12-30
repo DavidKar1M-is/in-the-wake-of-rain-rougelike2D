@@ -50,22 +50,27 @@ func strike(group: StringName, reach: float, top: float, height: float, finisher
 				continue
 			struck[target] = true
 			if target is NeilPlayer and target.try_parry(facing):
-				if not super_armor:
-					stun = 0.38
-					velocity.x = -facing * 140
+				on_parried()
 				return
 			target.take_hit(facing, finisher)
+
+func on_parried() -> void:
+	pass
+
+func vulnerable() -> bool:
+	return false
 
 func take_hit(direction: int, finisher: bool = false) -> void:
 	if hp <= 0 or immunity > 0:
 		return
-	hp -= 1
+	var exposed := vulnerable()
+	hp = maxi(0, hp - (2 if exposed else 1))
 	flash_time = 0.2
-	if not super_armor or hp == 0:
+	if (not super_armor and not exposed) or hp == 0:
 		stun = 0.2
 		velocity = Vector2(direction * (390 if finisher else 275), -205)
 		hitbox = Rect2()
-	immunity = 0.34 if is_in_group("hero") else 0.24
+	immunity = 0.34 if is_in_group("hero") else (0.0 if exposed else 0.24)
 	sprite.material.set_shader_parameter("flash", 1.0)
 	impact.emit(global_position + Vector2(0,-56), direction)
 	if finisher:

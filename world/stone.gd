@@ -55,3 +55,19 @@ func _draw() -> void:
 				draw_line(p, p + Vector2(rng.randf_range(0.6, 3.4), 0.3), fleck, 1.0, true)
 			if j % 4 == 0:
 				draw_line(b, b + Vector2(rng.randf_range(-3, 3), 8), Color("313134"), 1.3, true)
+		for side: int in [-1,1]:
+			var rim := edge[0] if side < 0 else edge[-1]
+			var adjacent := Vector2i(floori((rim.x+side)/96),roundi(rim.y/96))
+			if rim.y+85 < 619 and tiles.get_cell_source_id(adjacent)<0:
+				_draw_grip(rim,side)
+
+# These overhanging stone lips meet Neil's fingers without blocking his ascent.
+func _draw_grip(rim: Vector2, side: int) -> void:
+	var dir := Vector2(side,0)
+	var tip := rim + dir*14
+	var inner := rim - dir*18
+	var corners := PackedVector2Array([inner,tip,tip+Vector2.DOWN*6,rim+Vector2.DOWN*16,inner+Vector2.DOWN*12])
+	draw_colored_polygon(corners,Color("725d4c"))
+	draw_polyline(corners,Color("0e1b2b"),2,true)
+	draw_line(inner+Vector2.DOWN*2,tip+Vector2.DOWN*2,Color("ffda91"),3,true)
+	draw_line(inner+Vector2.DOWN*6,tip+Vector2.DOWN*6,Color("b49664"),1,true)

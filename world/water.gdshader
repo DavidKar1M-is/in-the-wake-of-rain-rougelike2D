@@ -1,5 +1,8 @@
 shader_type canvas_item;
 render_mode unshaded;
+uniform float water_time;
+uniform float moon_x;
+uniform float moon_visible;
 uniform float flow_speed : hint_range(0.1, 3.0) = 1.0;
 
 float hash(vec2 p) {
@@ -8,7 +11,7 @@ float hash(vec2 p) {
 
 void fragment() {
 	// UV is local to the canal. Neither camera motion nor the player drives the ripples.
-	float t = TIME * flow_speed;
+	float t = water_time * flow_speed;
 	float x = UV.x * 15720.0;
 	float y = UV.y;
 	float row = floor(y * 52.0);
@@ -22,5 +25,8 @@ void fragment() {
 	vec3 reflections = mix(vec3(0.035, 0.37, 0.4), vec3(0.97, 0.65, 0.23), highlight);
 	deep += reflections * glint * (0.86 - y * 0.55) * (0.44 + 0.56 * sin(phase + t * 1.7));
 	deep += vec3(0.24, 0.54, 0.54) * (1.0 - smoothstep(0.002, 0.018, y));
+	float distance_x = abs(SCREEN_UV.x-moon_x + 0.016*sin(phase+t));
+	float path = 1.0-smoothstep(0.,0.075+0.055*y,distance_x);
+	deep += vec3(0.48,0.86,0.75)*path*moon_visible*glint*glint*(0.25+0.65*broken);
 	COLOR = vec4(deep, 0.89);
 }

@@ -19,3 +19,8 @@ func _draw() -> void:
 		draw_line(Vector2(x,-7),Vector2(x,height),Color("71412e"),6)
 		draw_line(Vector2(x-2,-7),Vector2(x-2,height),Color("e9a855"),2)
 		draw_circle(Vector2(x,-8),5,Color("ffc77e"))
+
+func leads_up(from: Vector2, goal: Vector2) -> bool:
+	var dx := global_position.x - from.x
+	return dx >= -17 and dx < 360 and absf(from.y-global_position.y-height)<9 \
+		and goal.x >= global_position.x - 5 and goal.y < global_position.y + height - 35

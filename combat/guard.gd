@@ -1,7 +1,7 @@
 class_name CanalGuard
 extends "res://combat/fighter.gd"
 
-enum Mode { PATROL, CHASE, ATTACK, RETURN, DEAD }
+enum Mode { PATROL, CHASE, ATTACK, RETURN, STAGGER, DEAD }
 @export var patrol_radius := 65.0
 @export var detection := 245.0
 @export var sight_distance := 670.0
@@ -27,6 +27,58 @@ var combo := 0
 var swing := 0
 var landing_x := 0.0
 var jumping := false
+@export_range(0.5, 5.0, 0.1) var stagger_duration := 2.5
+@export_range(0.1, 1.0, 0.05) var climb_ratio := 0.75
+var ladder: CanalLadder
+var stride := 0.0
+
+func _ready() -> void:
+	super._ready()
+	sprite.animation_changed.connect(_size_pose)
+
+func _size_pose() -> void:
+	var large := sprite.animation in [&"walk", &"stagger", &"climb"]
+	sprite.scale = Vector2.ONE * (0.415 if large else 0.3)
+
+func on_parried() -> void:
+	mode = Mode.STAGGER
+	stun = stagger_duration
+	immunity = 0
+	velocity = Vector2.ZERO
+	hitbox = Rect2()
+	sprite.play(&"stagger")
+	sprite.pause()
+	sprite.frame = 0
+
+func _stagger_step(delta: float) -> void:
+	var time := stagger_duration - stun
+	# The sword flies up first. Stop the backstep short of the next drop.
+	var rear := floori((position.x-facing*32)/96)
+	velocity.x = -facing * 110.0 if time >= 0.08 and time < 0.31 and absf(_surface(rear)-position.y)<9 else 0.0
+	velocity.y += 1950 * delta
+	move_and_slide()
+	if time < 0.5:
+		sprite.frame = mini(5,int(time*12))
+	else:
+		sprite.frame = 6 + int((time-0.5)*6.0)%6
+
+func _ladder_step(delta: float) -> void:
+	var remaining := position.y - ladder.position.y
+	position.y = move_toward(position.y, ladder.position.y, player.ladder_speed * climb_ratio * delta)
+	velocity = Vector2.ZERO
+	sprite.animation = &"climb"
+	sprite.pause()
+	sprite.frame = int(remaining/9.0)%8
+	if position.y <= ladder.position.y:
+		position.x = ladder.position.x + 60
+		ladder = null
+
+func _stride(pace: float, delta: float) -> void:
+	# One cycle per 105 pixels, independent of animation FPS and AI mode.
+	stride = fmod(stride + pace * delta * 8.0 / 105.0, 8.0)
+	sprite.animation = &"walk"
+	sprite.pause()
+	sprite.frame = int(stride)
 
 func _visible_target(offset: Vector2) -> bool:
 	if player.position.x < practice_boundary or player.hp == 0 or player.action == &"drown" or offset.length() > sight_distance:
@@ -39,11 +91,28 @@ func _visible_target(offset: Vector2) -> bool:
 func _physics_process(delta: float) -> void:
 	tick_status(delta)
 	cooldown = maxf(0, cooldown - delta)
+	if mode == Mode.STAGGER:
+		if stun > 0.00001:
+			_stagger_step(delta)
+			return
+		stun = 0
+		mode = Mode.CHASE
+		last_seen = player.position
+		cooldown = 0.2
 	if mode == Mode.DEAD or stun > 0:
 		recover_motion(delta)
 		return
+	if ladder:
+		_ladder_step(delta)
+		return
 	var offset: Vector2 = player.global_position - global_position
 	var seen := _visible_target(offset)
+	# A guard at the foot can follow Neil up a ladder even when its lip blocks the ray.
+	if not seen and player.hp > 0 and player.action != &"drown" and offset.length() <= detection:
+		for rail: CanalLadder in get_tree().get_nodes_in_group("ladders"):
+			if rail.leads_up(position,player.position):
+				seen = true
+				break
 	if seen:
 		last_seen = player.global_position
 		unseen = 0
@@ -85,6 +154,11 @@ func _physics_process(delta: float) -> void:
 					_walk(home.x,return_speed)
 			Mode.ATTACK:
 				_attack(delta,offset)
+	if ladder:
+		_ladder_step(delta)
+		return
+	if not jumping and is_on_floor() and velocity.x != 0:
+		_stride(absf(velocity.x),delta)
 	velocity.y += flight_gravity * delta
 	move_and_slide()
 	position.x = maxf(practice_boundary+26,position.x)
@@ -141,6 +215,17 @@ func _surface(column: int) -> float:
 
 func _walk(target_x: float, pace: float) -> void:
 	var direction := int(signf(target_x - position.x))
+	if mode != Mode.PATROL and (direction > 0 or absf(target_x-position.x)<18):
+		for rail: CanalLadder in get_tree().get_nodes_in_group("ladders"):
+			if rail.leads_up(position, home if mode == Mode.RETURN else last_seen):
+				face(1)
+				if position.x >= rail.position.x - 4:
+					ladder = rail
+					position.x = rail.position.x
+				else:
+					velocity.x = pace
+					sprite.play(&"walk")
+				return
 	if direction == 0:
 		sprite.play(&"idle")
 		return
@@ -173,12 +258,15 @@ func _walk(target_x: float, pace: float) -> void:
 	velocity.x = direction*pace
 	sprite.play(&"walk")
 
+func vulnerable() -> bool:
+	return mode == Mode.STAGGER and stun > 0
+
 func take_hit(direction: int, finisher: bool = false) -> void:
 	if immunity > 0 or hp == 0:
 		return
 	super.take_hit(direction,finisher)
 	queue_redraw()
-	if hp > 0 and super_armor:
+	if hp > 0 and (super_armor or mode == Mode.STAGGER):
 		return
 	if hp == 0:
 		mode = Mode.DEAD
@@ -188,6 +276,7 @@ func take_hit(direction: int, finisher: bool = false) -> void:
 		fade.tween_property(self,"modulate:a",0.0,0.5)
 		fade.tween_callback(queue_free)
 	else:
+		ladder = null
 		mode = Mode.CHASE
 		last_seen = player.position
 		sprite.play("hurt")

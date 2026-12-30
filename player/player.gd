@@ -10,6 +10,13 @@ class_name NeilPlayer
 @export var coyote_time := 0.11
 @export var jump_buffer := 0.14
 @export var slide_speed := 560.0
+@export var ladder_speed := 185.0
+@export var wall_descent := 150.0
+@export var grip_height := 85.0
+var sprinting := false
+var brake_time := 0.0
+var push_time := 0.0
+var wall_side := 0
 @export var dash_speed := 670.0
 @export_range(0.0, 0.2, 0.01) var parry_start := 0.05
 @export_range(0.1, 0.35, 0.01) var parry_end := 0.24
@@ -35,6 +42,9 @@ var ladder: CanalLadder
 var water_y := 619.0
 
 func _action(next: StringName) -> void:
+	if next in [&"ladder_grab",&"edge_grab",&"hurt",&"drown"]:
+		sprinting = false
+		push_time = 0
 	if next != &"attack":
 		combo.reset()
 		if next:
@@ -151,7 +161,8 @@ func _step(delta: float) -> void:
 			sprite.pause()
 			return
 	if not action or action == &"crouch":
-		face(axis)
+		if push_time <= 0 or attack_pressed:
+			face(axis)
 		if Input.is_action_just_pressed("parry"):
 			deflected = false
 			_action(&"parry")
@@ -169,10 +180,21 @@ func _step(delta: float) -> void:
 			_action(&"crouch")
 	if action == &"dash" and attack_pressed:
 		_action(&"dash_attack")
-	var pace := speed if Input.is_action_pressed("run") else walk_speed
+	# Sprint can start only on the ground. Carry the takeoff speed through the jump.
+	if is_on_floor():
+		if sprinting and not action and absf(velocity.x)>walk_speed+35 and axis*velocity.x<=0:
+			brake_time = 0.18
+		sprinting = Input.is_action_pressed("run") and axis != 0 and action != &"crouch"
+	if action or not is_on_floor() or axis*velocity.x>0:
+		brake_time = 0
+	else:
+		brake_time = maxf(0,brake_time-delta)
+	var pace := speed if sprinting else walk_speed
 	if action == &"crouch":
 		pace = sneak_speed
-	velocity.x = move_toward(velocity.x,axis*pace,(acceleration if axis else braking)*delta)
+	push_time = maxf(0,push_time-delta)
+	if push_time <= 0:
+		velocity.x = move_toward(velocity.x,axis*pace,(acceleration if axis else braking)*delta)
 	if action == &"slide":
 		velocity.x = slide_speed*facing
 	elif action == &"dash" or (action == &"dash_attack" and elapsed < 0.2):
@@ -190,8 +212,14 @@ func _step(delta: float) -> void:
 	velocity.y = minf(velocity.y + gravity*delta,1180)
 	if action == &"dash":
 		velocity.y = 0
-	if not action and is_on_wall() and axis and velocity.y > 0:
-		velocity.y = minf(velocity.y,150)
+	wall_side = 0
+	if not action and not is_on_floor() and detached <= 0 and velocity.y >= 0:
+		for side: int in [facing,-facing]:
+			if side*axis >= 0 and test_move(global_transform, Vector2(side * 1.5,0)):
+				wall_side = side
+				face(side)
+				velocity.y = minf(velocity.y,wall_descent)
+				break
 	move_and_slide()
 	if action:
 		_animate_action(delta)
@@ -230,18 +258,26 @@ func _animate_action(delta: float) -> void:
 func _locomotion(axis: float) -> void:
 	sprite.speed_scale = 1
 	if is_on_floor():
-		if absf(velocity.x)>12:
+		if brake_time > 0:
+			sprite.flip_h = velocity.x < 0 if absf(velocity.x)>1 else facing<0
+			sprite.animation = &"brake"
+			sprite.pause()
+			sprite.frame = mini(2,int((0.18-brake_time)*15))
+		elif absf(velocity.x)>12:
 			sprite.speed_scale = clampf(absf(velocity.x)/speed,0.5,1)
 			sprite.play(&"run")
 		else:
 			sprite.play(&"idle")
-	elif is_on_wall() and axis and velocity.y >= 0 and detached <= 0 and not Input.is_action_pressed("crouch"):
+	elif push_time > 0:
+		sprite.play(&"wall_off")
+	elif (wall_side or is_on_wall()) and velocity.y >= 0 and detached <= 0:
 		var probe := global_position + Vector2(facing*24,0)
 		var ray := PhysicsRayQueryParameters2D.create(probe-Vector2(0,120),probe,1)
 		var hit := get_world_2d().direct_space_state.intersect_ray(ray)
-		if hit and hit.normal.y < -0.8 and position.y - hit.position.y >= 50 and hit.position.y + 104 < water_y:
+		if axis*facing>0 and not Input.is_action_pressed("crouch") and not Input.is_action_pressed("down") \
+				and hit and hit.normal.y < -0.8 and position.y - hit.position.y >= 50 and hit.position.y + grip_height < water_y:
 			ledge = hit.position
-			position.y = ledge.y + 104
+			position.y = ledge.y + grip_height
 			velocity = Vector2.ZERO
 			_action(&"edge_grab")
 		else:
@@ -259,7 +295,7 @@ func _climb(delta: float, axis: float, jump: bool, up: bool, low: bool) -> void:
 			velocity.y = -jump_speed if jump else 0.0
 			grace = 0
 			return
-		position.y += vertical * delta * 185
+		position.y += vertical * delta * ladder_speed
 		sprite.frame = int(absf(position.y-ladder.position.y)/9)%8
 		if position.y <= ladder.position.y or position.y >= ladder.position.y+ladder.height:
 			var top := position.y <= ladder.position.y
@@ -269,20 +305,32 @@ func _climb(delta: float, axis: float, jump: bool, up: bool, low: bool) -> void:
 			_action(&"")
 			detached = 0.25
 		return
-	if jump or up:
+	if jump and axis*facing < 0:
+		_action(&"")
+		velocity = Vector2(-facing*walk_speed,-jump_speed*0.53)
+		push_time = 0.21
+		detached = 0.35
+		grace = 0
+		sprinting = false
+		sprite.play(&"wall_off")
+	elif jump or up:
 		global_position = ledge + Vector2(facing*21,-1)
 		velocity = Vector2.ZERO
 		_action(&"")
 	elif low or down or axis*facing < 0:
-		detached = 0.35
+		detached = 0.35 if axis*facing < 0 else 0.1
 		_action(&"")
+		if axis*facing < 0:
+			push_time = 0.18
+			velocity.x = -facing * walk_speed
+			sprite.play(&"wall_off")
 	elif action == &"edge_grab" and _pose(delta):
 		_action(&"edge_idle")
 		sprite.play()
 
 func _input(event: InputEvent) -> void:
 	# Keep clicks that arrive while a hit pauses the physics ticks.
-	if action == &"attack" and event.is_action_pressed("attack"):
+	if not get_tree().paused and action == &"attack" and event.is_action_pressed("attack"):
 		combo.queue_next()
 
 func try_parry(direction: int) -> bool:
@@ -325,6 +373,10 @@ func respawn(point: Vector2) -> void:
 	deflected = false
 	combo.recovery = 0.0
 	sneak_phase = 0.0
+	sprinting = false
+	brake_time = 0
+	push_time = 0
+	detached = 0
 	global_position = point
 	velocity = Vector2.ZERO
 	grace = 0

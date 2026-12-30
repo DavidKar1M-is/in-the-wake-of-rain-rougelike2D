@@ -12,6 +12,8 @@ extends Node2D
 var shake_remaining := 0.0
 var shake := 0.0
 var freeze := 0.0
+var water_time := 0.0
+@onready var water: ShaderMaterial = $Water.material
 
 func _ready() -> void:
 	player.travel_limit = width
@@ -84,6 +86,10 @@ func _process(delta: float) -> void:
 		shake = maxf(shake,5.0*shake_remaining/maxf(finisher_shake_duration,0.001))
 	camera.offset = Vector2.from_angle(randf() * TAU) * shake
 	panorama.follow(camera.get_screen_center_position() - camera.offset, width)
+	water_time += delta
+	water.set_shader_parameter("water_time",water_time)
+	water.set_shader_parameter("moon_x",panorama.moon_center.x/1280.0)
+	water.set_shader_parameter("moon_visible",panorama.moon_visible)
 
 
 func _set_frozen(active: bool) -> void:

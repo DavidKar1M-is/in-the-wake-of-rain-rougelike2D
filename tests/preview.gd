@@ -7,7 +7,7 @@ func _initialize() -> void:
 	await capture("canal")
 	var hero: NeilPlayer = current_scene.get_node("Neil")
 	var camera: Camera2D = current_scene.get_node("Camera2D")
-	for point in [Vector2(4110,384),Vector2(8150,384),Vector2(11112,288),Vector2(14940,480)]:
+	for point in [Vector2(832,480),Vector2(1230,384),Vector2(2380,576),Vector2(4110,384),Vector2(8150,384),Vector2(11112,288),Vector2(14940,480)]:
 		hero.respawn(point)
 		await physics_frame
 		await physics_frame
