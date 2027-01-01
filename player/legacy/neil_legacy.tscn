@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://player/legacy/neil_legacy.tres" id="2"]
+[ext_resource type="Script" path="res://player/neil_sprite.gd" id="3"]
+
+[ext_resource type="Shader" path="res://combat/flash.gdshader" id="4"]
+
+[sub_resource type="ShaderMaterial" id="scarf"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+shader_parameter/white_scarf = true
+
+[node name="NeilLegacy" type="CharacterBody2D"]
+position = Vector2(640, 420)
+editor_description = "Нил — рисованный вариант 0.1.2bba Fix 0.1. Только для редактирования. См. player/legacy/README.md."
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -57.6)
+scale = Vector2(0.36, 0.36)
+texture_filter = 2
+material = SubResource("scarf")
+script = ExtResource("3")
+sprite_frames = ExtResource("2")
+animation = &"idle"
+autoplay = "idle"
